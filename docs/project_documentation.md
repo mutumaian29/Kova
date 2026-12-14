@@ -215,3 +215,7 @@ Provider responsibility is a scenario assumption. A real dispute would require t
 ### Checks for the next simulation
 
 Test delayed outcomes, unmatched receipts, amount overrides, multiple successful attempts and unresolved reversals. Reuse FR005 for duplicate postings. For FR011 compare the credit with the independently confirmed amount. Preserve the difference from the original request as a separate review field.
+
+## Phase 4.4 | Wallet ledger and manual adjustments
+
+The [wallet control matrix](wallet_controls.md) maps 14 reason codes to evidence, proposed GL offsets and approval levels. It includes daily settlement reconciliation, continuous balance checks, hold and release rules, and seven synthetic acceptance cases. These controls are design specifications for a later notebook.
