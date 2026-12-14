@@ -223,3 +223,25 @@ The [wallet control matrix](wallet_controls.md) maps 14 reason codes to evidence
 ### Associate approval policy
 
 An authorised associate may process verified manual deposit pushes and eligible standalone cash credits up to KES 100,000 per transaction. Higher amounts require prior independent team leader approval. Monitor cumulative activity without a fixed daily associate cap. Review standalone adjustments separately from pushes. See the [wallet controls](wallet_controls.md) for exceptions and boundary tests.
+
+## Database setup | Phases 4.5 to 4.7
+
+[Notebook 02](../notebooks/02_database_setup.ipynb) creates 25 operational tables, four monitoring tables and a separate answer key. The small example follows one payment. The earlier sections describe the wider design. The notebook implements only the parts needed to start testing.
+
+### 4.5 | Evidence and activity
+
+Follow T1 from wallet W1 to attempt AT1. The verified match connects AT1 to payment PAY1. The provider confirmed KES 7,000 against a KES 5,000 request. Ticket TK1 and evidence V1 explain why associate E1 completed the deposit. AMOUNT_MISMATCH describes a manual push of an existing request. It adds no new standalone adjustment category.
+
+The ledger records one KES 7,000 credit. Compare the provider amount to the posted total. Keep event time and observation time separate so a late notification can be recognised. The example assumes one verified receipt and one complete payment. It does not enforce all approval, evidence or timing policies.
+
+### 4.6 | Expected outcomes
+
+The two synthetic scenarios have expected excess amounts of zero and KES 7,000. The notebook computes results without consulting the answer key. It then opens answer_key.duckdb to compare them. These two checks demonstrate the logic. Measuring missed cases and unnecessary alerts requires more varied data.
+
+### 4.7 | Investigation records
+
+Each reconciliation result describes one comparison. Each alert describes a rule finding. An investigation case groups related alerts and a case outcome records the reviewer's decision. These four tables start empty. The current notebook prints its example results and rolls back the temporary duplicate. The next milestone is to generate a broader synthetic dataset.
+
+### Controls awaiting implementation
+
+FR033 checks balanced journals. FR034 checks the offset account. FR035 checks supporting evidence. FR036 checks dual debit approval. FR037 checks historical ledger edits. FR038 checks consecutive balances. FR039 checks double recovery. FR040 checks restricted funds. FR041 checks award caps. FR042 checks debit notices and authorised exceptions.
