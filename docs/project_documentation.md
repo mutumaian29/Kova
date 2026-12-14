@@ -66,3 +66,45 @@ Compare two days with identical deposit reports. On one day a manual push is the
 ### Market validation
 
 Ask payments analysts which report captures standalone adjustments, how they prove a payment was used once and how long exceptions take to resolve. Request no production records. If their existing controls already cover all three checks, focus the project on testing those controls and explaining discrepancies.
+
+## Phase 4.1 | Customer accounts and wallets
+
+Design agreed on 14 December 2026. The following rules describe the next simulation. The v0.1 notebook still uses the original small example.
+
+### Who owns the funds?
+
+One customer can hold several accounts. Each account has one cash wallet and one restricted bonus wallet in KES. A customer ID represents one synthetic person across accounts. Distinct account IDs alone do not establish distinct beneficiaries.
+
+| Table | One row represents | Keys and attributes |
+|---|---|---|
+| customers | One person | customer_id (primary), registered_at, kyc_status, verified_at, tier_id |
+| accounts | One registered account | account_id (primary), customer_id, opened_at, status, activated_at |
+| wallets | One balance type within an account | wallet_id (primary), account_id, wallet_type, currency, opening_balance, recorded_balance, snapshot_at |
+| tier_limits | One policy for a tier and action during a time period | policy_id (primary), tier_id, action, per_transaction_limit, daily_limit, valid_from, valid_to |
+
+Each account references a customer. Each wallet references an account. Enforce uniqueness on (account_id, wallet_type, currency). Each wallet posting references wallet_id. Use DECIMAL(18,2) for KES amounts. Retain status and tier changes with effective timestamps for historical reviews.
+
+### Operating rules
+
+1. Allow registration while identity checks are pending. Require verified identity and an active account before deposits or withdrawals. Flag unexpected receipts for reconciliation. Do not make them spendable automatically.
+2. Apply tier limits across all accounts of a customer for each action. Use Nairobi calendar days. The tier names and amounts remain open. An account does not inherit spending access to a sibling account.
+3. Withdraw only available cash in the selected account. Exclude active holds. Reject the full request if cash is insufficient. Bonuses can only fund eligible promotional use.
+4. Prevent negative balances in ordinary processing. Preserve any anomalous imported entry for investigation. Compare each recorded balance with opening balance plus signed postings through the same cutoff.
+5. Treat a credit to the wrong account as an exception even when both accounts belong to the same customer.
+
+### Acceptance examples
+
+Each withdrawal starts with KES 10,000 cash and KES 2,000 bonus. Assume no fees, holds or other limit violations unless stated.
+
+| Scenario | Expected result |
+|---|---|
+| Withdraw KES 5,000 | KES 5,000 cash and KES 2,000 bonus remain |
+| Withdraw KES 10,000 | Zero cash and KES 2,000 bonus remain |
+| Withdraw KES 11,000 | Decline and preserve both balances |
+| Attempt a deposit or withdrawal before verification | Decline initiation |
+| Prior withdrawals on account A plus a request on B exceed the customer daily limit | Decline the new request |
+| A payment intended for A appears in B | Review the destination mismatch |
+
+### Kenyan context
+
+The [National Payment System Regulations, 2014](https://www.centralbank.go.ke/wp-content/uploads/2018/12/NPSRegulationsNew2014-1.pdf#page=12) cover customer identification and independent verification. [Safaricom training material](https://mpesatraining.safaricom.co.ke/mod/resource/view.php?id=8#page=6) describes identity documents at registration and multiple accounts under one document. The timing of the deposit gate and the combined limits above are PesaFlow design choices. These sources do not establish comparative market prevalence.
