@@ -36,9 +36,15 @@ In a separate test, a manual push alone generates no alert. A second posting aga
 
 Follow a KES 5,000 request that became a verified KES 7,000 deposit. Compare a late message with a second credit, check the KES 100,000 approval threshold and export the example database. The answer key stays in a separate file.
 
+## Generate 90 days of payment activity
+
+[Open notebook 03 in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) or [read the generator](notebooks/03_synthetic_data.ipynb). Run all cells in a fresh runtime. This notebook includes the database setup.
+
+Explore 50,000 requests, including retries, delayed callbacks, withdrawals, awards and manual credits. Set `download_copy = True` in the last code cell to keep the archive. Use pesaflow.duckdb for investigation and reserve answer_key.duckdb for evaluation. The data is fictional and the scenario frequencies are illustrative.
+
 ## Scope and next steps
 
-PesaFlow is fictional. The examples use one provider, one currency and one full credit per successful payment. They demonstrate a reconciliation gap under these assumptions. They cannot establish fraud, employee intent or real-world detection accuracy.
+PesaFlow is fictional. The first two notebooks use one provider, one currency and one full credit per successful payment. They demonstrate a reconciliation gap under these assumptions. They cannot establish fraud, employee intent or real-world detection accuracy.
 
 Next, test incomplete provider records, cross-day callbacks and reversals. Later work will compare employee permissions and approval history with actual adjustments. The [research notes and 42 candidate checks](docs/project_documentation.md) distinguish proposed controls from implemented checks.
 
