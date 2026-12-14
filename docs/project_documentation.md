@@ -30,7 +30,7 @@ A customer initiates a deposit. The payment service provider (PSP) requests auth
 | Record and grain | Fields needed in the expanded model |
 |---|---|
 | PSP event, one status update | Provider, reference, event time, observed time, amount, currency, status |
-| Deposit, one customer request | Deposit ID, provider, reference, wallet, expected amount, status |
+| Deposit, one customer request | Transaction ID, wallet, requested amount, currency, status. Provider references belong to attempts |
 | Wallet entry, one posting | Entry ID, wallet, signed amount, currency, posting time, source type, source ID, reversal link |
 | Adjustment, one intervention | Adjustment ID, employee, original deposit or entitlement, reason, evidence, ticket, approval, time |
 | Permission, one effective period | Employee, role, allowed action, limit, start and end |
@@ -166,3 +166,52 @@ Match approvals to the exact request or transaction. Keep denied attempts separa
 ### Additional candidate checks
 
 FR023 to FR027 cover preverification activity, combined tier limits, bonus conversion, negative balances and ledger discrepancies. FR028 checks working time, FR029 checks approval for reversals by the original processor, FR030 checks reason history integrity, FR031 checks obsolete privileges and FR032 checks who applied a restriction. Reuse FR001 for actions outside department scope. These are design tests for future implementation.
+
+## Phase 4.3 | Payment routing, retries and reconciliation
+
+These are design decisions for the fictional PesaFlow simulation. The v0.1 notebook still demonstrates a single provider.
+
+### Following one payment
+
+A customer requests KES 5,000. PesaFlow creates transaction T100 and automatically chooses a provider that supports the requested channel, direction, currency and amount. Among available providers, the proposed ranking favours recent processing reliability for comparable payments. Exclude customer declines from technical failures. Use latency to break ties and a configured priority when there is too little history. Record the decision using only information available at routing time.
+
+| Event | Transaction | Attempt | Provider reference | Result |
+|---|---|---|---|---|
+| First submission | T100 | A1 | PesaLinka R81 | Confirmed failure |
+| Customer retries the same request | T100 | A2 | SwiftPesa R22 | Successful |
+| Customer starts a separate KES 5,000 deposit | T101 | A3 | SwiftPesa R23 | Successful |
+
+The two receipts can support two credits. A repeated notification for R22 supports no additional credit. A retransmission of the same submission reuses its attempt key. A new attempt follows a confirmed failure. If the outcome is uncertain, check the provider before resubmitting, especially for payouts. If two attempts both succeed, reconcile both receipts and open an exception for the extra receipt. Never discard it or automatically fulfil the same request twice.
+
+### Records and keys
+
+| Table | One row represents | Key details |
+|---|---|---|
+| payment_providers | One provider | provider_id, name, availability |
+| provider_routes | One effective routing policy | route_id, provider_id, channel, direction, currency, amount range, priority, delay threshold, effective dates |
+| transactions | One customer instruction | transaction_id, account_id, wallet_id, direction, requested_amount, currency, requested_at |
+| payment_attempts | One submission attempt | attempt_id, transaction_id, route_id, submission_key, sent_at, routing_reason, internal_status |
+| psp_transactions | One external payment | psp_payment_id, provider_id, provider_reference, amount_received_or_paid, currency, payer_or_payee_token |
+| payment_events | One internal or external status observation | event_id, source, attempt_id or psp_payment_id, status, occurred_at, observed_at |
+| payment_matches | One proposed or reviewed link | match_id, attempt_id, psp_payment_id, evidence_reference, decision, reviewer_id, decided_at |
+| provider_claims | One disputed reversal | claim_id, reversal_event_id, provider_id, disputed_amount, claim_status, recovered_amount, decision_reference |
+
+Keep provider and reference together as the external key. Allow receipts without a known attempt. Preserve original observations when a later event changes the outcome. Measure elapsed time from submission to confirmed outcome or review cutoff. Configure separate deposit and payout thresholds per route. A delayed payment can still succeed. Exact thresholds remain open.
+
+### Exception decisions and acceptance tests
+
+| Scenario | Expected behaviour |
+|---|---|
+| Internal failure, provider success | Preserve both statuses. Verify destination and prior postings before a manual push. |
+| Missing internal reference | Search by provider, currency, amount and time window. Confirm ownership using independent evidence such as a verified payer token and account mapping. Keep unresolved receipts in the review queue. |
+| Two identical amounts in the same minute | Retain both candidates until evidence distinguishes them. Timing alone cannot determine which customer paid. |
+| KES 5,000 requested and KES 7,000 confirmed on a variable amount route | Preserve both amounts. Verify ownership, eligibility, limits and prior postings. Record the reason and any required approval against KES 7,000. Manually credit KES 7,000 once if all checks pass. Otherwise hold for review. |
+| Callback after that manual push | Link it to the existing posting. No second credit. |
+| Provider reverses after the customer has withdrawn | Assign the dispute to the provider under the simulation's responsibility policy. Record the outstanding exposure until recovery or a documented resolution. Keep the original postings and avoid a negative wallet. |
+| Claim for KES 7,000 with KES 2,000 recovered | Show KES 5,000 outstanding while the claim remains open. Never count the claim itself as recovered funds. |
+
+Provider responsibility is a scenario assumption. A real dispute would require the applicable agreement and evidence. Route outages, ambiguous matches and reversals are operational exceptions. Escalate suspicious employee actions separately.
+
+### Checks for the next simulation
+
+Test delayed outcomes, unmatched receipts, amount overrides, multiple successful attempts and unresolved reversals. Reuse FR005 for duplicate postings. For FR011 compare the credit with the independently confirmed amount. Preserve the difference from the original request as a separate review field.
