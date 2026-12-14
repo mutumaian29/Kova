@@ -3,13 +3,15 @@
 
 Ian Mutuma · 14 December 2026 · Working document v0.1
 
-**Decision** — Build a small reconciliation experiment for a payments analyst at PesaFlow, a fictional wallet provider. Start with one day's posted credits in KES. For each exception, show the amount, the evidence checked and what the analyst should verify next.
+### Decision
+
+Build a small reconciliation experiment for a payments analyst at PesaFlow, a fictional wallet provider. Start with one day's posted credits in KES. For each exception, show the amount, the evidence checked and what the analyst should verify next.
 
 ### Evidence and limits
 
 | Source | What it contributes | Design decision |
 |---|---|---|
-| [Kenya Employment and Labour Relations Court, 2023, paragraphs 22–23 and respondent evidence](https://new.kenyalaw.org/akn/ke/judgment/keelrc/2023/2537/eng%402023-10-19/source#page=4) | A bank described entries showing cash deposits without corresponding cash. The claimant disputed involvement. This employment dispute is no basis for attributing criminal liability. | Verify the underlying event separately from the system entry. |
+| [Kenya Employment and Labour Relations Court, 2023, paragraphs 22 to 23 and respondent evidence](https://new.kenyalaw.org/akn/ke/judgment/keelrc/2023/2537/eng%402023-10-19/source#page=4) | A bank described entries showing cash deposits without corresponding cash. The claimant disputed involvement. This employment dispute is no basis for attributing criminal liability. | Verify the underlying event separately from the system entry. |
 | [Mahinda, University of Nairobi](https://erepository.uonbi.ac.ke/handle/11295/12977) | A Kenyan research project examines occupational fraud in commercial banks, including opportunity. Its scope differs from mobile wallets. | Test permissions and approval records separately from payment evidence. |
 | [US Department of Justice, Omaha refund case](https://www.justice.gov/usao-ne/pr/former-omaha-restaurant-manager-sentenced-wire-fraud) | A sentenced manager issued refunds without qualifying purchases. Refunds are an analogous process. | Require an eligible original event for a correction. |
 | [Nasdaq Verafin feature sheet](https://verafin.com/wp-content/uploads/2019/11/account-fraud-fs-verafin-20201121.pdf) | Commercial monitoring includes unusual credits to employee accounts. Vendor claims do not measure effectiveness. | Examine credits to customer wallets and who initiated them. |
@@ -17,7 +19,9 @@ Ian Mutuma · 14 December 2026 · Working document v0.1
 | [Jube on GitHub](https://github.com/jube-home/aml-fraud-transaction-monitoring) | AGPL-3.0 transaction monitoring software already exists. Hosting and integration costs depend on deployment. | Build a standalone teaching example that runs without a server. |
 | [Paystack webhooks](https://paystack.com/docs/payments/webhooks/) | Notifications may be retried. | Count posted credits, keeping callback attempts separate. |
 
-**Market assessment** — These sources support a plausible control failure. They do not establish prevalence, buyer demand, a pricing advantage or missing features in existing products. No comparable vendor quotes were verified. The contribution is a reproducible demonstration with known outcomes. Free [Colab](https://research.google.com/colaboratory/faq.html) has variable limits. Use a CPU session on demand, synthetic inputs and standard Python. No live connections, paid APIs or continuous monitoring.
+### Market assessment
+
+These sources support a plausible control failure. They do not establish prevalence, buyer demand, a pricing advantage or missing features in existing products. No comparable vendor quotes were verified. The contribution is a reproducible demonstration with known outcomes. Free [Colab](https://research.google.com/colaboratory/faq.html) has variable limits. Use a CPU session on demand, synthetic inputs and standard Python. No live connections, paid APIs or continuous monitoring.
 
 ### Process and data contracts
 
@@ -41,18 +45,24 @@ Only the opening financial checks are demonstrated in the notebook. The remainin
 
 | IDs | Checks |
 |---|---|
-| FR001–FR005 | 001 wrong department, 002 over limit without approval, 003 missing reason, 004 unverified payment, 005 duplicate posting |
-| FR006–FR010 | 006 cumulative value, 007 clustering near limits, 008 missing required reference, 009 invalid bonus entitlement, 010 restricted self-approval |
-| FR011–FR015 | 011 excessive credit, 012 unusual frequency, 013 manual funding share, 014 repeated credits to new accounts, 015 concentration by employee and customer |
-| FR016–FR020 | 016 shared devices, 017 rapid withdrawals, 018 connected beneficiaries, 019 conflicting evidence, 020 reused payment evidence |
-| FR021–FR022 | 021 missing required ticket, 022 repeated discrepancies by employee |
+| FR001 to FR005 | 001 wrong department, 002 over limit without approval, 003 missing reason, 004 unverified payment, 005 duplicate posting |
+| FR006 to FR010 | 006 cumulative value, 007 clustering near limits, 008 missing required reference, 009 invalid bonus entitlement, 010 restricted self-approval |
+| FR011 to FR015 | 011 excessive credit, 012 unusual frequency, 013 manual funding share, 014 repeated credits to new accounts, 015 concentration by employee and customer |
+| FR016 to FR020 | 016 shared devices, 017 rapid withdrawals, 018 connected beneficiaries, 019 conflicting evidence, 020 reused payment evidence |
+| FR021 to FR022 | 021 missing required ticket, 022 repeated discrepancies by employee |
 
 Group overlapping flags by wallet entry and count its value once. Compare staff with similar duties and workload. A shared device or frequent errors alone cannot establish intent. Exclude residential data, actual receipts, employer records and real identifiers. Analysts should check source completeness, confirm evidence with the PSP and escalate material ongoing concerns for human review. No automated employee sanctions.
 
 ### Experiment log
 
-**v0.1** — Five deposits totalling KES 100,000 match one to one. Two approved bonuses add KES 3,000. Three extra credits add KES 25,000. The example uses invented reasons for those three entries to exercise different checks. Run SentinelPay.ipynb to reproduce the comparison. The fixture assumes complete successful payment records, unique IDs, a single currency and chronological postings. The first eligible posting consumes the payment in this demonstration. A duplicate requires review of both entries.
+### v0.1
 
-**Next experiment** — Compare two days with identical deposit reports. On one day a manual push is the only posting. On the other a delayed callback posts again. Include a harmless retry with no posting, an expired bonus and a pending PSP confirmation. Freeze expected decisions before running the rules. Report missed cases, unnecessary reviews, unresolved items and unique amounts flagged. Keep policy breaches separate from unsupported value. Do not estimate real fraud rates from constructed examples.
+Five deposits totalling KES 100,000 match one to one. Two approved bonuses add KES 3,000. Three extra credits add KES 25,000. The example uses invented reasons for those three entries to exercise different checks. Run [the notebook](../notebooks/01_proof_of_concept.ipynb) to reproduce the comparison. The fixture assumes complete successful payment records, unique IDs, a single currency and chronological postings. The first eligible posting consumes the payment in this demonstration. A duplicate requires review of both entries.
 
-**Market validation** — Ask payments analysts which report captures standalone adjustments, how they prove a payment was used once and how long exceptions take to resolve. Request no production records. If their existing controls already cover all three checks, focus the project on testing those controls and explaining discrepancies.
+### Next experiment
+
+Compare two days with identical deposit reports. On one day a manual push is the only posting. On the other a delayed callback posts again. Include a harmless retry with no posting, an expired bonus and a pending PSP confirmation. Freeze expected decisions before running the rules. Report missed cases, unnecessary reviews, unresolved items and unique amounts flagged. Keep policy breaches separate from unsupported value. Do not estimate real fraud rates from constructed examples.
+
+### Market validation
+
+Ask payments analysts which report captures standalone adjustments, how they prove a payment was used once and how long exceptions take to resolve. Request no production records. If their existing controls already cover all three checks, focus the project on testing those controls and explaining discrepancies.
