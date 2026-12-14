@@ -219,3 +219,7 @@ Test delayed outcomes, unmatched receipts, amount overrides, multiple successful
 ## Phase 4.4 | Wallet ledger and manual adjustments
 
 The [wallet control matrix](wallet_controls.md) maps 14 reason codes to evidence, proposed GL offsets and approval levels. It includes daily settlement reconciliation, continuous balance checks, hold and release rules, and seven synthetic acceptance cases. These controls are design specifications for a later notebook.
+
+### Associate approval policy
+
+An authorised associate may process verified manual deposit pushes and eligible standalone cash credits up to KES 100,000 per transaction. Higher amounts require prior independent team leader approval. Monitor cumulative activity without a fixed daily associate cap. Review standalone adjustments separately from pushes. See the [wallet controls](wallet_controls.md) for exceptions and boundary tests.
