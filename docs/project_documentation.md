@@ -108,3 +108,61 @@ Each withdrawal starts with KES 10,000 cash and KES 2,000 bonus. Assume no fees,
 ### Kenyan context
 
 The [National Payment System Regulations, 2014](https://www.centralbank.go.ke/wp-content/uploads/2018/12/NPSRegulationsNew2014-1.pdf#page=12) cover customer identification and independent verification. [Safaricom training material](https://mpesatraining.safaricom.co.ke/mod/resource/view.php?id=8#page=6) describes identity documents at registration and multiple accounts under one document. The timing of the deposit gate and the combined limits above are PesaFlow design choices. These sources do not establish comparative market prevalence.
+
+## Phase 4.2 | Employee access and financial authority
+
+PesaFlow allows employees to sign in outside scheduled hours. For each financial action, SentinelPay checks who acted, what their role allowed at that time, and whether the action fell within an authorised work period. A successful login alone does not answer those questions.
+
+### Who can act?
+
+| Role | Business authority |
+|---|---|
+| Customer Support | Record complaints and request investigation. No financial adjustments. |
+| Deposits | Push existing deposits and create standalone deposit adjustments within assigned limits. Record the evidence for each action. |
+| Payouts | Process withdrawals within assigned limits. |
+| Fraud and Risk | Investigate and request a restriction from Deposits or Payouts. Analysts cannot move funds or apply restrictions themselves. |
+| Payments teams | Apply the requested restriction within their scope. Link the request and the action to the same case. |
+| Team leaders | Perform their team's financial actions. Existing approval limits and independent approval requirements still apply. |
+
+When an employee transfers, end the old assignment and activate the new permissions at the effective time. Preserve earlier assignments for historical reviews. Flag any old system privileges that remain active separately from actions taken using them.
+
+### Time, approvals and corrections
+
+* Check the action time against the scheduled shift or an overtime window approved before the extra work began. Require explicit rest day approval on a scheduled day off. Approved leave blocks financial actions.
+* Store start and end timestamps for overnight shifts. Include the start and exclude the end. For example, a shift from Monday 21:00 to Tuesday 05:00 covers Tuesday 04:59. Work at 05:00 requires another valid window. Examples use Nairobi time.
+* The original processor may reverse a transaction with prior management approval for that transaction. Record the approver and decision time. Model the reversal as a separate linked posting so the original remains visible.
+* Employees may correct their adjustment reasons. Keep the original and append each revision with the editor, time, new text and explanation. Evaluate the original decision using evidence available then. A later correction can resolve a case without erasing the initial finding.
+
+### Proposed records
+
+| Record | One row represents | Essential fields |
+|---|---|---|
+| employees | One employee | employee_id, employment_status |
+| employee_assignments | One role and department period | assignment_id, employee_id, role_id, department, valid_from, valid_to |
+| role_permissions | One business entitlement period | role_id, action, scope, approval_limit, valid_from, valid_to |
+| access_grants | One actual system privilege period | employee_id, action, scope, granted_at, revoked_at |
+| employee_shifts | One shift, rest period or leave period | employee_id, period_type, starts_at, ends_at |
+| approval_records | One approval decision | approval_id, subject_type, subject_id, approver_id, decision, decided_at |
+| overtime_requests | One requested work interval | request_id, employee_id, starts_at, ends_at, overtime_type |
+| employee_activity_logs | One attempted action | event_id, employee_id, action, object_id, occurred_at, outcome, case_id |
+| adjustment_reason_history | One version including the original | adjustment_id, version, editor_id, recorded_at, reason, change_note |
+
+Match approvals to the exact request or transaction. Keep denied attempts separate from completed postings. Missing schedule data requires verification before concluding that an action was unauthorised.
+
+### Acceptance examples
+
+| Scenario | Expected review |
+|---|---|
+| Associate signs in after work and makes no financial changes | No financial exception |
+| Associate posts at 05:15 with an extension approved at 04:45 covering 05:00 to 06:00 | Time check passes |
+| Same posting with approval recorded at 05:20 | Flag missing prior approval |
+| Approved rest day overtime during the authorised window | Time check passes |
+| Employee posts while on approved leave | Flag the posting |
+| Analyst requests a withdrawal restriction and Payouts applies it | Verify both events share the case |
+| Original processor reverses with prior approval for a different transaction | Flag the reversal |
+| Employee adds a reason after an initially blank submission | Keep the initial finding and show the correction |
+| Employee moves to Payouts at noon and pushes deposits at 11:55 and 12:05 | Only the second action fails the department check |
+
+### Additional candidate checks
+
+FR023 to FR027 cover preverification activity, combined tier limits, bonus conversion, negative balances and ledger discrepancies. FR028 checks working time, FR029 checks approval for reversals by the original processor, FR030 checks reason history integrity, FR031 checks obsolete privileges and FR032 checks who applied a restriction. Reuse FR001 for actions outside department scope. These are design tests for future implementation.
