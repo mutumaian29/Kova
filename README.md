@@ -42,10 +42,16 @@ Follow a KES 5,000 request that became a verified KES 7,000 deposit. Compare a l
 
 Explore 50,000 requests, including retries, delayed callbacks, withdrawals, awards and manual credits. Set `download_copy = True` in the last code cell to keep the archive. Use pesaflow.duckdb for investigation and reserve answer_key.duckdb for evaluation. The data is fictional and the scenario frequencies are illustrative.
 
+## Investigate the payments
+
+[Open notebook 04 in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) or [read the reconciliation steps](notebooks/04_reconciliation.ipynb). Upload the archive from notebook 03 when prompted. The notebook reads only the operational database.
+
+Compare each verified receipt with its wallet postings. Review one request in detail and export the findings as CSV files. The comparison assumes one verified payment per successful request. It leaves the answer key closed.
+
 ## Scope and next steps
 
 PesaFlow is fictional. The first two notebooks use one provider, one currency and one full credit per successful payment. They demonstrate a reconciliation gap under these assumptions. They cannot establish fraud, employee intent or real-world detection accuracy.
 
-Next, test incomplete provider records, cross-day callbacks and reversals. Later work will compare employee permissions and approval history with actual adjustments. The [research notes and 42 candidate checks](docs/project_documentation.md) distinguish proposed controls from implemented checks.
+The next review will compare employee permissions and approval history with actual adjustments. Reversals and incomplete provider files remain future work. The [research notes and 42 candidate checks](docs/project_documentation.md) distinguish proposed controls from implemented checks.
 
 **Author** · [Ian Mutuma](https://github.com/mutumaian29) · [MIT licence](LICENSE)
