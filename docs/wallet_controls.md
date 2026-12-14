@@ -20,11 +20,15 @@ Support may open tickets. Ordinary fraud analysts investigate and recommend acti
 
 | Band | Approval before posting |
 |---|---|
-| C | Positive credit up to KES 10,000 requires an independent team leader. Above KES 10,000 requires a Finance Manager. |
-| P | Apply C and the documented campaign or goodwill cap. Block any excess. |
+| C | An authorised associate can complete a verified manual deposit push or eligible standalone cash credit up to and including KES 100,000 without separate amount approval. Above that, obtain prior independent team leader approval. |
+| P | Keep the separate promotional policy. An independent team leader checks up to KES 10,000 and a Finance Manager checks higher awards. Block any amount over the campaign or goodwill cap. |
 | S | Finance Manager and a separate Risk or Compliance lead at every amount. Required for every manual debit and any directive. |
 
-The maker cannot approve. Approvers must be distinct, authorised and on duty. A reversal initiated by the original processor always requires management approval, even if C would otherwise allow a team leader. Reject missing approval policies. Store the policy version with each decision.
+For C, compare the full amount being credited with the threshold. KES 100,000 passes the amount check. KES 100,000.01 requires approval. Existing role, ticket, evidence, duplicate, shift and customer limits still apply. S takes precedence.
+
+Verified pushes have no daily associate cap. Monitor cumulative value (FR006), clustering near the limit (FR007) and frequency (FR012). Review standalone credits separately and more closely because they create new entries. Flag unusual totals for investigation without automatically blocking on a daily aggregate. No numeric daily threshold has been agreed.
+
+When approval is required, the maker cannot approve. Approvers must be distinct, authorised and on duty. A reversal initiated by the original processor always requires management approval, regardless of amount. Reject missing approval policies. Store the policy version with each decision.
 
 ## Control matrix
 
