@@ -1,12 +1,21 @@
 # SentinelPay
 
-**Can a deposit report balance while customer wallets contain unexplained credits?**
+SentinelPay uses Python and DuckDB to compare payment provider records with wallet activity and flag duplicate or unsupported credits across 50,000 simulated payment requests.
 
-In this example, every deposit matches the payment provider's records. Yet three extra wallet credits worth **KES 25,000** still need investigation. SentinelPay shows how an analyst can find those entries and trace each exception back to the evidence.
+## Run the notebooks
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/01_proof_of_concept.ipynb)
+| Notebook | Open in Google Colab |
+| --- | --- |
+| [01. Investigate a deposit discrepancy](notebooks/01_proof_of_concept.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/01_proof_of_concept.ipynb) |
+| [02. Set up the wallet database](notebooks/02_database_setup.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/02_database_setup.ipynb) |
+| [03. Generate 90 days of activity](notebooks/03_synthetic_data.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) |
+| [04. Reconcile payments and wallet credits](notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) |
 
-**v0.1 · Under development** | Python · Synthetic data · KES
+Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
+
+## Can a deposit report balance while wallets contain unexplained credits?
+
+In the first example, all five deposits match the provider’s records. Three extra wallet credits worth **KES 25,000** still need investigation.
 
 ## Reproduce the investigation
 
