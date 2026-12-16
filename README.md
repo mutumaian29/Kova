@@ -15,6 +15,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [07. Verify deposits and compare rules](notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/07_context_review.ipynb) |
 | [08. Separate payment decisions from case review](notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/08_hybrid_review.ipynb) |
 | [09. Measure decision speed and payment delays](notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/09_payment_speed.ipynb) |
+| [10. Measure customer impact](notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/10_customer_impact.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -100,6 +101,12 @@ For each of three batches, three investigators had four hours a day and 30 minut
 Notebook 09 uses the original ZIP to time local checks in seconds and tests concurrent duplicate submissions in a temporary database. A separate simulation replays the same 5,000 requests under normal load, a traffic peak and a provider slowdown. It compares 12 and 24 concurrent workers. Traffic and provider timings are illustrative.
 
 At peak load, 4,586 decisions took at least five seconds with 12 workers. With 24 workers all initial decisions took less than five seconds, but 427 legitimate payments were still waiting for credit at five seconds during the provider slowdown. A quick pending response can hide a long wait. The simulation assumes delayed provider lookups eventually resolve. Live performance remains unmeasured.
+
+## Which waits did screening cause?
+
+Notebook 10 runs without an upload. We want fewer than 5% of eligible legitimate payments to face unnecessary screening holds, ideally below 1%. We count each affected payment once, including temporary holds, and report unresolved restrictions separately. An alert alone does not count.
+
+With occasional simulated data errors, background review affected 31 of 4,707 eligible payments (0.66%). Holding payments whenever the employee activity alert fired raised that total to 346 (7.35%). With degraded data, even background review reached 270 (5.74%). The error rates are test assumptions. These results illustrate how the controls behave under stress.
 
 ## Scope and next steps
 
