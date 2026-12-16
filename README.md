@@ -22,6 +22,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [14. Employee activity and linked accounts](notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/14_linked_review.ipynb) |
 | [15. Compare evidence gaps](notebooks/15_patterns.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/15_patterns.ipynb) |
 | [16. Review approvals](notebooks/16_approvals.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/16_approvals.ipynb) |
+| [17. Operations dashboard](notebooks/17_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/17_dashboard.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -139,6 +140,12 @@ Notebook 15 uses the ZIP from notebook 03. In this simulation all 104 evidence g
 ## Who checked the credit?
 
 Notebook 16 uses the ZIP from notebook 03. It separates missing approvals from missing payment evidence above KES 100,000 and compares employee and approver pairings. Only the delay from approval to posting is observable. A separate simulation tests temporary independent checks for E03 and E04 and documented senior exceptions.
+
+## Try the dashboard
+
+Run notebook 17 with the ZIP from notebook 03. Switch between Fraud analyst, Team leader and Executive to inspect flags, reassign work and follow outcomes. The separate Play control replays 2,009 manual credits without duplicating cases. The initial 111 alerts cover KES 1,969,300 in postings requiring review. Actual losses and recoveries are unknown.
+
+The dashboard combines payment evidence and approval checks. It simulates a single training shift and role selection in memory. Export the JSON log before restarting.
 
 ## Scope and next steps
 
