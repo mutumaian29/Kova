@@ -13,6 +13,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [05. Check manual credits and approvals](notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/05_employee_controls.ipynb) |
 | [06. Review employee behaviour](notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/06_behavioural_analysis.ipynb) |
 | [07. Verify deposits and compare rules](notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/07_context_review.ipynb) |
+| [08. Separate payment decisions from case review](notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/08_hybrid_review.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -84,6 +85,14 @@ We tested both behavioural versions on the same 1,080 fresh synthetic periods. T
 | With context | 89.17% | 83.47% | 73 | 119 |
 
 Both measures fall short of the goal of exceeding 90%. The simulation makes supporting records more likely in legitimate scenarios. Shuffling context reduced precision to 73.89%. Legitimate repeat customer alerts fell from 120 to 32, while intended repeat customer cases flagged fell from 120 to 101. Further tests should examine these missed cases before relying on the added context.
+
+## Which payments can proceed during an investigation?
+
+Notebook 08 replays individual credit decisions using the same operational ZIP. A behavioural alert alone leaves a verified, eligible payment free to proceed. Missing provider confirmation still prevents a credit.
+
+The separate behavioural exercise compares both versions on 1,080 new simulated employee periods. Version 3 raised recall from 82.08% to 93.06%. Precision fell from 86.15% to 85.79%. This caught 79 additional intended cases at the cost of 16 extra false alerts.
+
+For each of three batches, three investigators had four hours a day and 30 minutes per review. Across the first five working days of each batch, ranking surfaced 337 intended cases in 360 reviews, compared with 316 in shuffled order. This measures prioritisation under assumed capacity. Actual customer delays and unnecessary holds remain unmeasured.
 
 ## Scope and next steps
 
