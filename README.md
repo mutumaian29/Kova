@@ -10,6 +10,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [02. Set up the wallet database](notebooks/02_database_setup.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/02_database_setup.ipynb) |
 | [03. Generate 90 days of activity](notebooks/03_synthetic_data.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) |
 | [04. Reconcile payments and wallet credits](notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) |
+| [05. Check manual credits and approvals](notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/05_employee_controls.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -57,10 +58,16 @@ Explore 50,000 requests, including retries, delayed callbacks, withdrawals, awar
 
 Compare each verified receipt with its wallet postings. Review one request in detail and export the findings as CSV files. The comparison assumes one verified payment per successful request. It leaves the answer key closed.
 
+## Review manual credits
+
+In notebook 05, upload the same ZIP from notebook 03. Compare provider evidence, tickets, employee duties, shift times and prior approval for each manual deposit credit. Review the timeline for T09912 to see why a later duplicate can appear even when the employee followed the approval policy.
+
+The review queue counts each adjustment once. Some findings overlap with notebook 04. A missing approval alone does not add to financial exposure.
+
 ## Scope and next steps
 
 PesaFlow is fictional. The first two notebooks use one provider, one currency and one full credit per successful payment. They demonstrate a reconciliation gap under these assumptions. They cannot establish fraud, employee intent or real-world detection accuracy.
 
-The next review will compare employee permissions and approval history with actual adjustments. Reversals and incomplete provider files remain future work. The [research notes and 42 candidate checks](docs/project_documentation.md) distinguish proposed controls from implemented checks.
+Reversals and incomplete provider files remain future work. The [research notes and 42 candidate checks](docs/project_documentation.md) distinguish proposed controls from implemented checks.
 
 **Author** · [Ian Mutuma](https://github.com/mutumaian29) · [MIT licence](LICENSE)
