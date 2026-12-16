@@ -19,6 +19,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [11. The overnight shift](notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/11_resilience.ipynb) |
 | [12. Incident dashboard](notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/12_dashboard.ipynb) |
 | [13. Work the investigation queue](notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/13_investigations.ipynb) |
+| [14. Employee activity and linked accounts](notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/14_linked_review.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -122,6 +123,12 @@ Notebook 12 recreates this incident without uploads. Expand the dashboard timeli
 Notebook 13 adds fictional follow-up evidence to requests 5 and 6 plus two extra training cases. Run all cells to inspect scores, compare employee activity and follow a shift change. The queue routes work to on-duty investigators. Managers and team leaders can reassign a case with a reason. The owner records findings and can track losses, recoveries and estimated prevention separately.
 
 The 0 to 10 scores and review deadlines are trial settings. Roles are simulated. Export the JSON log in Colab before resetting the session.
+
+## Which employees handled the same customers?
+
+Notebook 14 uses the original 90-day ZIP from notebook 03. It compares manual credit activity, evidence gaps and amounts under review. Shared customers alone do not trigger a potential collusion alert. The simulation separates suspicion from confirmation and prompts management to review exposure and privacy.
+
+The database has no IP, device or payout destination history. A separate fictional example demonstrates those links. Colab cannot enforce confidential case access. Use synthetic data only.
 
 ## Scope and next steps
 
