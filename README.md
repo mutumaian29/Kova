@@ -11,6 +11,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [03. Generate 90 days of activity](notebooks/03_synthetic_data.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) |
 | [04. Reconcile payments and wallet credits](notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) |
 | [05. Check manual credits and approvals](notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/05_employee_controls.ipynb) |
+| [06. Review employee behaviour](notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/06_behavioural_analysis.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -63,6 +64,12 @@ Compare each verified receipt with its wallet postings. Review one request in de
 In notebook 05, upload the same ZIP from notebook 03. Compare provider evidence, tickets, employee duties, shift times and prior approval for each manual deposit credit. Review the timeline for T09912 to see why a later duplicate can appear even when the employee followed the approval policy.
 
 The review queue counts each adjustment once. Some findings overlap with notebook 04. A missing approval alone does not add to financial exposure.
+
+## Test behavioural patterns
+
+Upload the same archive in notebook 06. Compare each employee’s first 60 days with their final 30 days and colleagues on the same shift where available. The original roster assigns one lead per shift, so it cannot support a meaningful comparison of approver choice.
+
+A separate exercise uses 360 fictional review periods with two eligible leads. Under the default settings, 207 of 240 intended cases triggered a review. Of 120 legitimate comparisons, 62 also triggered one. All 40 legitimate repeat customer scenarios raised alerts. This rule needs more context before it can help prioritise cases. The exercise measures synthetic patterns, not real fraud detection accuracy.
 
 ## Scope and next steps
 
