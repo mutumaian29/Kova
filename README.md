@@ -21,6 +21,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [13. Work the investigation queue](notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/13_investigations.ipynb) |
 | [14. Employee activity and linked accounts](notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/14_linked_review.ipynb) |
 | [15. Compare evidence gaps](notebooks/15_patterns.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/15_patterns.ipynb) |
+| [16. Review approvals](notebooks/16_approvals.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/16_approvals.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -134,6 +135,10 @@ The database has no IP, device or payout destination history. A separate fiction
 ## Where are the evidence gaps?
 
 Notebook 15 uses the ZIP from notebook 03. In this simulation all 104 evidence gaps occurred among 638 standalone credits. It compares employees within that workflow and checks provider routes, rosters, amounts and approval records. E03 handled all overnight standalone credits, so the overnight and employee effects cannot be separated here.
+
+## Who checked the credit?
+
+Notebook 16 uses the ZIP from notebook 03. It separates missing approvals from missing payment evidence above KES 100,000 and compares employee and approver pairings. Only the delay from approval to posting is observable. A separate simulation tests temporary independent checks for E03 and E04 and documented senior exceptions.
 
 ## Scope and next steps
 
