@@ -4,9 +4,17 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 
 ## Try the offline dashboard
 
-Open [web/index.html](web/index.html) on GitHub, choose Download raw file and open the downloaded HTML in a modern browser. No installation, account or Colab session is required. Choose a practice profile and search for T12719. You can escalate the case, reassign it in Team workload and review the financial summary in Executive overview.
+Open [web/index.html](web/index.html) on GitHub, choose Download raw file and open the downloaded HTML in a modern browser. No installation, account or Colab session is required. Choose a demo profile and search for T12719. You can escalate the case, reassign it in Team workload and review the financial summary in Executive overview.
 
 This self-contained snapshot uses the 2,009 synthetic manual credits and 111 flags from notebook 17. Replay is independent of the training queue. Roles simulate workflows without authentication. Export the JSON log before refreshing or closing the tab. Changes stay in memory and do not sync with Colab.
+
+## Review your own data
+
+Choose **Upload your data** in the downloaded HTML file. Try sample files or download blank CSV and Excel templates. Select one or more files, review column mappings and thresholds, then run available checks. Expand coverage and quality details before interpreting results. The upload queue is independent of the demo. It exports a PDF review and a JSON file with exact identifiers and amounts in hundredths.
+
+Use only authorised anonymised inputs. Processing is local in the browser. Files are limited to 10 MB each, 25,000 total data rows and one table per type. Use plain values, one currency, local timestamps and the final payment status. Approval, provider, duplicate, transaction, permission, shift and frequency checks depend on mapped fields. Withdrawal summaries are customer context only. Never add flagged totals across tables. Missing or excluded records can cause gaps and no flag proves misconduct.
+
+The HTML includes Papa Parse 5.5.3 and fflate 0.8.2 with their licence notices. No CDN or paid service is required.
 
 ## Run the notebooks
 
