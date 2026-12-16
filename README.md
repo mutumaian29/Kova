@@ -17,6 +17,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [09. Measure decision speed and payment delays](notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/09_payment_speed.ipynb) |
 | [10. Measure customer impact](notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/10_customer_impact.ipynb) |
 | [11. The overnight shift](notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/11_resilience.ipynb) |
+| [12. Incident dashboard](notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/12_dashboard.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -111,9 +112,9 @@ With occasional simulated data errors, background review affected 31 of 4,707 el
 
 ## What happens during an overnight incident?
 
-Notebook 11 follows a faulty employee activity feed. An on-duty team leader can approve background monitoring for that rule during a confirmed disruption if the Head of Fraud is unreachable. The exception ends at diagnosis. Financial controls stay active throughout.
+Notebook 11 follows a faulty employee activity feed. Support recommends a response. Fraud approves it. During confirmed disruption, a duty Fraud lead may act if the head is unavailable. Diagnosis leaves the exception active until recovery or an authorised replacement. The example uses 15 minute reviews and a 15 minute observation period. Mandatory checks remain active.
 
-The simulation restores enforcement after recovery checks and rechecks all nine incident requests without moving money. Two need investigation. One had no live alert. The 15 minute observation period is an example setting.
+Notebook 12 recreates this incident without uploads. Expand the dashboard timeline and individual requests to see why two of nine requests need investigation. Their combined KES 66,000 is the amount under review. Payments still needs to reconcile the requests.
 
 ## Scope and next steps
 
