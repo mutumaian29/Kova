@@ -16,6 +16,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [08. Separate payment decisions from case review](notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/08_hybrid_review.ipynb) |
 | [09. Measure decision speed and payment delays](notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/09_payment_speed.ipynb) |
 | [10. Measure customer impact](notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/10_customer_impact.ipynb) |
+| [11. The overnight shift](notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/11_resilience.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -107,6 +108,12 @@ At peak load, 4,586 decisions took at least five seconds with 12 workers. With 2
 Notebook 10 runs without an upload. We want fewer than 5% of eligible legitimate payments to face unnecessary screening holds, ideally below 1%. We count each affected payment once, including temporary holds, and report unresolved restrictions separately. An alert alone does not count.
 
 With occasional simulated data errors, background review affected 31 of 4,707 eligible payments (0.66%). Holding payments whenever the employee activity alert fired raised that total to 346 (7.35%). With degraded data, even background review reached 270 (5.74%). The error rates are test assumptions. These results illustrate how the controls behave under stress.
+
+## What happens during an overnight incident?
+
+Notebook 11 follows a faulty employee activity feed. An on-duty team leader can approve background monitoring for that rule during a confirmed disruption if the Head of Fraud is unreachable. The exception ends at diagnosis. Financial controls stay active throughout.
+
+The simulation restores enforcement after recovery checks and rechecks all nine incident requests without moving money. Two need investigation. One had no live alert. The 15 minute observation period is an example setting.
 
 ## Scope and next steps
 
