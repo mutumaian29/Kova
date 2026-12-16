@@ -14,6 +14,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [06. Review employee behaviour](notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/06_behavioural_analysis.ipynb) |
 | [07. Verify deposits and compare rules](notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/07_context_review.ipynb) |
 | [08. Separate payment decisions from case review](notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/08_hybrid_review.ipynb) |
+| [09. Measure decision speed and payment delays](notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/09_payment_speed.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -93,6 +94,12 @@ Notebook 08 replays individual credit decisions using the same operational ZIP. 
 The separate behavioural exercise compares both versions on 1,080 new simulated employee periods. Version 3 raised recall from 82.08% to 93.06%. Precision fell from 86.15% to 85.79%. This caught 79 additional intended cases at the cost of 16 extra false alerts.
 
 For each of three batches, three investigators had four hours a day and 30 minutes per review. Across the first five working days of each batch, ranking surfaced 337 intended cases in 360 reviews, compared with 316 in shuffled order. This measures prioritisation under assumed capacity. Actual customer delays and unnecessary holds remain unmeasured.
+
+## How long does a deposit decision take?
+
+Notebook 09 uses the original ZIP to time local checks in seconds and tests concurrent duplicate submissions in a temporary database. A separate simulation replays the same 5,000 requests under normal load, a traffic peak and a provider slowdown. It compares 12 and 24 concurrent workers. Traffic and provider timings are illustrative.
+
+At peak load, 4,586 decisions took at least five seconds with 12 workers. With 24 workers all initial decisions took less than five seconds, but 427 legitimate payments were still waiting for credit at five seconds during the provider slowdown. A quick pending response can hide a long wait. The simulation assumes delayed provider lookups eventually resolve. Live performance remains unmeasured.
 
 ## Scope and next steps
 
