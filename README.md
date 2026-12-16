@@ -2,6 +2,12 @@
 
 SentinelPay uses Python and DuckDB to compare payment provider records with wallet activity and flag duplicate or unsupported credits across 50,000 simulated payment requests.
 
+## Try the offline dashboard
+
+Open [web/index.html](web/index.html) on GitHub, choose Download raw file and open the downloaded HTML in a modern browser. No installation, account or Colab session is required. Choose a practice profile and search for T12719. You can escalate the case, reassign it in Team workload and review the financial summary in Executive overview.
+
+This self-contained snapshot uses the 2,009 synthetic manual credits and 111 flags from notebook 17. Replay is independent of the training queue. Roles simulate workflows without authentication. Export the JSON log before refreshing or closing the tab. Changes stay in memory and do not sync with Colab.
+
 ## Run the notebooks
 
 | Notebook | Open in Google Colab |
