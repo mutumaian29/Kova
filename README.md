@@ -12,6 +12,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [04. Reconcile payments and wallet credits](notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) |
 | [05. Check manual credits and approvals](notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/05_employee_controls.ipynb) |
 | [06. Review employee behaviour](notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/06_behavioural_analysis.ipynb) |
+| [07. Verify deposits and compare rules](notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/07_context_review.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -70,6 +71,19 @@ The review queue counts each adjustment once. Some findings overlap with noteboo
 Upload the same archive in notebook 06. Compare each employee’s first 60 days with their final 30 days and colleagues on the same shift where available. The original roster assigns one lead per shift, so it cannot support a meaningful comparison of approver choice.
 
 A separate exercise uses 360 fictional review periods with two eligible leads. Under the default settings, 207 of 240 intended cases triggered a review. Of 120 legitimate comparisons, 62 also triggered one. All 40 legitimate repeat customer scenarios raised alerts. This rule needs more context before it can help prioritise cases. The exercise measures synthetic patterns, not real fraud detection accuracy.
+
+## Check what changes with additional evidence
+
+Notebook 07 uses the same operational ZIP. In a replay of the default dataset, independent verification would have blocked 104 deposit credits worth KES 1,129,300. Seven other credits had matching receipts and lacked the required approval. The replay does not move funds or measure actual losses prevented.
+
+We tested both behavioural versions on the same 1,080 fresh synthetic periods. These results use the default seed and differ from the earlier 360 cases.
+
+| Version | Precision | Recall | False alerts | Misses |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 74.75% | 81.81% | 199 | 131 |
+| With context | 89.17% | 83.47% | 73 | 119 |
+
+Both measures fall short of the goal of exceeding 90%. The simulation makes supporting records more likely in legitimate scenarios. Shuffling context reduced precision to 73.89%. Legitimate repeat customer alerts fell from 120 to 32, while intended repeat customer cases flagged fell from 120 to 101. Further tests should examine these missed cases before relying on the added context.
 
 ## Scope and next steps
 
