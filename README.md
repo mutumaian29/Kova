@@ -18,6 +18,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [10. Measure customer impact](notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/10_customer_impact.ipynb) |
 | [11. The overnight shift](notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/11_resilience.ipynb) |
 | [12. Incident dashboard](notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/12_dashboard.ipynb) |
+| [13. Work the investigation queue](notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/13_investigations.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -115,6 +116,12 @@ With occasional simulated data errors, background review affected 31 of 4,707 el
 Notebook 11 follows a faulty employee activity feed. Support recommends a response. Fraud approves it. During confirmed disruption, a duty Fraud lead may act if the head is unavailable. Diagnosis leaves the exception active until recovery or an authorised replacement. The example uses 15 minute reviews and a 15 minute observation period. Mandatory checks remain active.
 
 Notebook 12 recreates this incident without uploads. Expand the dashboard timeline and individual requests to see why two of nine requests need investigation. Their combined KES 66,000 is the amount under review. Payments still needs to reconcile the requests.
+
+## How do investigators manage the queue?
+
+Notebook 13 adds fictional follow-up evidence to requests 5 and 6 plus two extra training cases. Run all cells to inspect scores, compare employee activity and follow a shift change. The queue routes work to on-duty investigators. Managers and team leaders can reassign a case with a reason. The owner records findings and can track losses, recoveries and estimated prevention separately.
+
+The 0 to 10 scores and review deadlines are trial settings. Roles are simulated. Export the JSON log in Colab before resetting the session.
 
 ## Scope and next steps
 
