@@ -20,6 +20,7 @@ SentinelPay uses Python and DuckDB to compare payment provider records with wall
 | [12. Incident dashboard](notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/12_dashboard.ipynb) |
 | [13. Work the investigation queue](notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/13_investigations.ipynb) |
 | [14. Employee activity and linked accounts](notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/14_linked_review.ipynb) |
+| [15. Compare evidence gaps](notebooks/15_patterns.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/15_patterns.ipynb) |
 
 Start with notebook 01 for a quick example. For the full investigation, run notebook 03, download `SentinelPay_90_days.zip` and upload that ZIP when notebook 04 asks for data.
 
@@ -129,6 +130,10 @@ The 0 to 10 scores and review deadlines are trial settings. Roles are simulated.
 Notebook 14 uses the original 90-day ZIP from notebook 03. It compares manual credit activity, evidence gaps and amounts under review. Shared customers alone do not trigger a potential collusion alert. The simulation separates suspicion from confirmation and prompts management to review exposure and privacy.
 
 The database has no IP, device or payout destination history. A separate fictional example demonstrates those links. Colab cannot enforce confidential case access. Use synthetic data only.
+
+## Where are the evidence gaps?
+
+Notebook 15 uses the ZIP from notebook 03. In this simulation all 104 evidence gaps occurred among 638 standalone credits. It compares employees within that workflow and checks provider routes, rosters, amounts and approval records. E03 handled all overnight standalone credits, so the overnight and employee effects cannot be separated here.
 
 ## Scope and next steps
 
