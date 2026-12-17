@@ -113,14 +113,14 @@ License: MIT
 </style>
 <div hidden id="desk">
 <header><strong>◈ SentinelPay <span style="color:#00736b"> / Local review</span></strong><div><button onclick="resetImports()">Clear data</button> <button onclick="backDemo()">Return to demo</button></div></header>
-<section class=box><h1>Review your own data · V2.2</h1><p>Use anonymised records you are authorised to review. Files stay in this tab. Refresh to clear the session. Reports may contain identifiers.</p>
+<section class=box><h1>Review your own data · V2.3</h1><p>Use anonymised records you are authorised to review. Files stay in this tab. Refresh to clear the session. Reports may contain identifiers.</p>
 <div class=row><button class=primary onclick="sample()">Try sample files</button><button onclick="xlsxTemplate()">↓ Excel template</button><button onclick="csvTemplates()">↓ CSV templates</button></div>
 <details><summary>File guide and matching rules</summary><div id=guide></div></details></section>
 <section class=box><h2>1 · Select and map files</h2>
-<p>Add one or more CSV or XLSX files. Use a single header row. For a workbook, name the tabs like the template. Review all suggested mappings before running.</p>
-<select id="mode" onchange="resetImports();$('files').accept=this.value==='bulk'?'.csv':'.csv,.xlsx'"><option value="normal">Standard · Excel or CSV · up to 120,000 rows</option><option value="bulk">Large import · CSV only · up to 1,000,000 rows</option></select>
-<p>For large imports use a desktop browser and one UTF-8 CSV per table, up to 250 MB combined. Keep each table intact. Data stays local. The 1,000,000 limit counts all data rows across files, excluding headers.</p>
-<input id=files type=file multiple accept=".csv,.xlsx"><button id="stop" hidden onclick="cancelJob()">Cancel analysis</button><p id=err class=issue role=alert></p><div id=maps></div></section>
+<p>Choose a ZIP archive or individual CSV or XLSX files. ZIP folders are supported. Use one data file per table or one Excel workbook. Use a single header row. For a workbook, name the tabs like the template. Review all suggested mappings before running.</p>
+<select id="mode" onchange="resetImports();$('files').accept=this.value==='bulk'?'.csv,.zip':'.csv,.xlsx,.zip'"><option value="normal">Standard · Excel or CSV · up to 120,000 rows</option><option value="bulk">Large import · CSV only · up to 1,000,000 rows</option></select>
+<p>For large imports use a desktop browser and one UTF-8 CSV per table, optionally zipped, up to 250 MB combined. Keep each table intact. Data stays local. The 1,000,000 limit counts all data rows across files, excluding headers.</p>
+<input id=files type=file multiple accept=".csv,.xlsx,.zip"><button id="stop" hidden onclick="cancelJob()">Cancel analysis</button><p id=err class=issue role=alert></p><div id=maps></div></section>
 <section class=box><h2>2 · Set review rules</h2>
 <div class=row id=config></div>
 <label style="display:block"><input style="width:auto" type=checkbox id=multi checked onchange="invalidate()"> Include all currencies with separate totals</label>
@@ -147,7 +147,7 @@ function enter(){ $('modal').close();clearInterval(timer);document.querySelector
 function backDemo(){$('desk').hidden=true;document.querySelectorAll('aside,main').forEach(x=>x.style.display='');go(0);window.scrollTo(0,0)}
 function invalidate(){if(worker)cancelJob();bulkDownload=null;$('analysis').innerHTML='';$('hint').textContent='';review=[];results=[];errors=[];coverage=[]}
 function resetImports(){sources=[];invalidate();$('maps').innerHTML='';$('currInfo').textContent='';$('files').value='';$('err').textContent=''}
-$('guide').innerHTML='<p>Up to 10 MB per file, 120,000 rows across seven tables. Use UTF-8 CSV or plain Excel values. Format IDs and dates as text to preserve leading zeros. Dates use YYYY-MM-DD HH:MM:SS. Use positive decimal amounts without separators. Each table needs a unique first ID. Repeated transaction IDs in Ledger are allowed.</p>'+keys.map(k=>'<b>'+k+'</b> · '+schemas[k].replaceAll(' ', ', ')).join('<br>')+'<p>Use posted deposit credits only in Ledger and one final deposit record per transaction in PSP and Transactions. Match by transaction_id. Normalise status to completed, success, received, settled, failed or pending. Use approved or rejected for final approvals and yes, no, TRUE or FALSE for can_credit. Withdrawal history includes successful withdrawals across the file, without attributing them to any deposit. Use 0–23 whole hours for shifts. Missing currencies use the configured currency. Review amounts are never confirmed losses.</p>'
+$('guide').innerHTML='<p>Use a standard unencrypted ZIP with only CSV or XLSX data. No nested ZIPs or database files. Limits apply after extraction. Up to 10 MB per file, 120,000 rows across seven tables. Use UTF-8 CSV or plain Excel values. Format IDs and dates as text to preserve leading zeros. Dates use YYYY-MM-DD HH:MM:SS. Use positive decimal amounts without separators. Each table needs a unique first ID. Repeated transaction IDs in Ledger are allowed.</p>'+keys.map(k=>'<b>'+k+'</b> · '+schemas[k].replaceAll(' ', ', ')).join('<br>')+'<p>Use posted deposit credits only in Ledger and one final deposit record per transaction in PSP and Transactions. Match by transaction_id. Normalise status to completed, success, received, settled, failed or pending. Use approved or rejected for final approvals and yes, no, TRUE or FALSE for can_credit. Withdrawal history includes successful withdrawals across the file, without attributing them to any deposit. Use 0–23 whole hours for shifts. Missing currencies use the configured currency. Review amounts are never confirmed losses.</p>'
 $('config').innerHTML=Object.entries(defaults).map(([k,v],i)=>'<label>'+names[i]+'<input id="cfg'+k+'" value="'+v+'"></label>').join('')
 $('rules').innerHTML=tests.map((t,i)=>'<label><input type=checkbox checked id="rule'+i+'"> '+t+'</label>').join('')
 $('desk').addEventListener('input',e=>{if(e.target.closest('#config,#rules,#maps'))invalidate()})
@@ -176,14 +176,87 @@ return grid.length>1?[[tab.getAttribute('name'),grid]]:[]})}
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')
 function match(s,k){s.kind=k;s.map={};for(let f of fields(k))s.map[f]=s.headers.findIndex(h=>[norm(f),...(alias[f]||'').split(' ')].includes(norm(h))&&norm(h))}
 function append(name,grid){
-if(grid.length<2||grid[0].length>100||grid.some(row=>row.length>grid[0].length))throw Error('Check headers and row widths in '+name)
+if(grid.length<2||grid[0].length>100||grid.some(row=>row.length>grid[0].length))throw Error('Check headers and row widths in '+name+'. Blank templates must be filled before upload.')
 if(sources.length>=7||sources.reduce((n,s)=>n+s.data.length,0)+grid.length>120001)throw Error('Choose at most seven tables and 120,000 rows in total. This table has '+(grid.length-1).toLocaleString()+' rows.')
 let s={name,headers:grid[0].map(v=>v.trim()),data:grid.slice(1)}
 let k=keys.find(k=>norm(name).includes(norm(k)))||keys.map(k=>{match(s,k);return [k,Object.values(s.map).filter(x=>x>=0).length/fields(k).length]}).sort((a,b)=>b[1]-a[1])[0][0]
 match(s,k);sources.push(s)}
+const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i})
+async function unpack(file,bulk){
+ const fail=msg=>{throw Error(file.name+' · '+msg)}
+ const corrupt=()=>fail('Invalid or damaged ZIP. Create a fresh ZIP and try again.')
+ if(file.size>260000000)fail('ZIP exceeds 260 MB.')
+ const tail=new DataView(await file.slice(Math.max(0,file.size-65557)).arrayBuffer())
+ let end=tail.byteLength-22
+ while(end>=0&&(tail.getUint32(end,true)!==0x06054b50||end+22+tail.getUint16(end+20,true)!==tail.byteLength))end--
+ if(end<0)corrupt()
+ const count=tail.getUint16(end+10,true),len=tail.getUint32(end+12,true),start=tail.getUint32(end+16,true)
+ if(tail.getUint32(end+4,true)||count===65535||start===4294967295)fail('Use a single ordinary ZIP without ZIP64 or split volumes.')
+ if(count>100||len>1048576)fail('Too many archive entries. Include only your data files.')
+ if(start+len>file.size)corrupt()
+ const dir=new DataView(await file.slice(start,start+len).arrayBuffer())
+ const entries=[],names=new Set()
+ let pos=0,total=0
+ for(let i=0;i<count;i++){
+  if(pos+46>len||dir.getUint32(pos,true)!==0x02014b50)corrupt()
+  let u=j=>dir.getUint16(pos+j,true),v=j=>dir.getUint32(pos+j,true)
+  const n=u(28),flags=u(8),method=u(10),crc=v(16),packed=v(20),size=v(24),offset=v(42)
+  if(pos+46+n>len)corrupt()
+  const path=new TextDecoder().decode(new Uint8Array(dir.buffer,pos+46,n)).replaceAll('\\','/')
+  pos+=46+n+u(30)+u(32)
+  const name=path.split('/').pop()
+  if(!name||path.split('/').includes('__MACOSX')||/^(__MACOSX|\.DS_Store|Thumbs\.db|\._.*|~\$.*)$/i.test(name))continue
+  if(flags&1)fail('Password-protected files are unsupported. Use an unencrypted copy.')
+  if(![0,8].includes(method))fail('Use standard ZIP compression (Deflate or Store).')
+  if(/\.duckdb$/i.test(name))fail('This is a database archive. Use notebook 03 data with Colab, or export tables as CSV for this app.')
+  if(/\.zip$/i.test(name))fail('Nested archive detected. Upload the inner ZIP directly.')
+  if(!/\.(csv|xlsx)$/i.test(name))fail('Unsupported file '+name+'. Include only CSV or XLSX files.')
+  if(bulk&&!/\.csv$/i.test(name))fail('Large import requires CSV. Switch to Standard for an Excel workbook.')
+  if(names.has(name.toLowerCase()))fail('Duplicate file name '+name+'. Keep one copy.')
+  names.add(name.toLowerCase())
+  if(names.size>7)fail('Use up to seven data files per archive.')
+  total+=size
+  if(bulk?total>250000000:size>10000000)fail(bulk?'Expanded CSV files exceed 250 MB.':'A file exceeds 10 MB after extraction. Use Large import with CSV files.')
+  entries.push({name,offset,size,packed,method,crc})
+ }
+ if(!entries.length)fail('No CSV or XLSX files found.')
+ const files=[]
+ for(const {name,offset,size,packed,method,crc} of entries){
+  $('hint').textContent='Reading '+name+'…'
+  const head=new DataView(await file.slice(offset,offset+30).arrayBuffer())
+  if(head.byteLength!==30||head.getUint32(0,true)!==0x04034b50||head.getUint16(8,true)!==method)corrupt()
+  const begin=offset+30+head.getUint16(26,true)+head.getUint16(28,true)
+  if(begin+packed>start)corrupt()
+  let stream=file.slice(begin,begin+packed).stream()
+  if(method===8){try{stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))}catch(e){fail('This browser cannot unpack ZIPs. Use a current Chrome or Edge browser or extract the files manually.')}}
+  const reader=stream.getReader(),chunks=[]
+  let actual=0,check=-1
+  while(true){
+   let chunk
+   try{chunk=await reader.read()}catch(e){corrupt()}
+   if(chunk.done)break
+   actual+=chunk.value.length
+   if(actual>size){reader.cancel();corrupt()}
+   for(let j=0;j<chunk.value.length;j++)check=crcTable[(check^chunk.value[j])&255]^(check>>>8)
+   chunks.push(chunk.value)
+  }
+  if(actual!==size||((check^-1)>>>0)!==crc)corrupt()
+  files.push(new File(chunks,name))
+ }
+ return files
+}
+async function* selectedFiles(input){
+ let count=0
+ for(const f of input){
+  const files=/\.zip$/i.test(f.name)?await unpack(f,$('mode').value=='bulk'):[f]
+  for(const part of files){if(++count>7)throw Error('Select up to seven data files.');yield part}
+ }
+}
+
 $('files').onchange=async e=>{
 let before=sources.slice();invalidate();$('err').textContent='';$('run').disabled=true
-try{for(let f of e.target.files){
+$('files').disabled=$('mode').disabled=true
+try{for await(let f of selectedFiles(Array.from(e.target.files))){
 if($('mode').value=='bulk'){
  if(!/\.csv$/i.test(f.name))throw Error('For a large import export each worksheet to CSV.')
  if(sources.reduce((n,s)=>n+s.file.size,0)+f.size>250000000)throw Error('Combined CSV size exceeds 250 MB.')
@@ -197,7 +270,7 @@ if(/\.xlsx$/i.test(f.name)){let parts=excel(new Uint8Array(await f.arrayBuffer()
 else if(/\.csv$/i.test(f.name)){let parsed=Papa.parse(await f.text(),{skipEmptyLines:'greedy',delimitersToGuess:[',',';','\t','|']});if(parsed.errors.some(x=>x.code!='UndetectableDelimiter'))throw Error('Check CSV quoting in '+f.name);append(f.name,parsed.data)}
 else throw Error('Select CSV or XLSX')}}
 catch(err){sources=before;$('err').textContent=err.message}
-finally{e.target.value='';$('run').disabled=false;mapping()}}
+finally{$('files').disabled=$('mode').disabled=false;e.target.value='';$('run').disabled=false;mapping()}}
 function mapping(){invalidate();
 let currencies=new Set()
 for(let s of sources)if(s.map.currency>=0)for(let row of s.data){let unit=(row[s.map.currency]||'').trim().toUpperCase();if(/^[A-Z]{3}$/.test(unit))currencies.add(unit)}
