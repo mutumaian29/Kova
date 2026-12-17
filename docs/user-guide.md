@@ -6,7 +6,11 @@
 
 Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
 
-The demo uses synthetic records. **Upload data** opens a separate workspace. Uploaded rows never join the demo queue.
+The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Return through **Upload data** to resume the review in the same tab.
+
+Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. Monitoring shows a historical snapshot of flagged activity. Upload a fresh extract to update it.
+
+For testing, begin with synthetic records or authorised, anonymised extracts. Compare a known case against the source records. Check excluded rows and skipped rules before interpreting a low flag count. Export notes before changing files or refreshing.
 
 ## Follow a case through the demo
 
@@ -20,7 +24,7 @@ The demo uses synthetic records. **Upload data** opens a separate workspace. Upl
 
 **Live monitoring** opens at a sample alert. Choose **Restart** then **Play feed** to replay from the beginning. It leaves the queue unchanged. **+15 min** advances the simulated review clock. The role selector is for practice and provides no access protection.
 
-Open the sidebar menu for navigation labels. Switch between dark and light using the sun or moon in the header. Choose **Settings** to change the practice name for the current session. **Reports** exports the demo log or reports for the most recent file review.
+Open the sidebar menu for navigation labels. Switch between dark and light using the sun or moon in the header. Choose **Settings** to change the practice name for the current session. **Reports** follows the selected workspace.
 
 **Connect a database** is an offline preview with fictional configuration values. **Simulate connection check** only walks through the proposed setup. No server is contacted and no credentials are collected.
 
