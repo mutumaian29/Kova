@@ -14,6 +14,37 @@ Choose **Restart** and **Play feed**, or drag the slider. Rows without timestamp
 
 For testing, begin with synthetic records or authorised, anonymised extracts. Compare a known case against the source records. Check excluded rows and skipped rules before interpreting a low flag count. Export notes before changing files or refreshing.
 
+## Filter a review
+
+Choose **Fraud Analytics** or open **Filters** on a review screen. Select one or more priorities, choose a date range or shift and press **Apply filters**. The count shows matching flagged rows. **Reset all** restores the original review. Demo and file selections stay separate. **Save combination** stores the form settings in this tab. Loading a different dataset clears saved file filters.
+
+A filter narrows existing findings. It never reruns checks. Monitoring shows matching flagged rows while a filter is active. Reset to replay all usable rows. Use **Export selection** for JSON, or choose **Reports** with filters active for a PDF summary. These exports follow the dashboard filters. Searches within a case queue narrow only that list.
+
+Dates use recorded time. Quick dates use today on your device. For older extracts choose custom dates. A 21:00 to 05:00 shift includes 21:00 and excludes 05:00. The date range applies to each record's calendar date. Include the following day to capture the hours after midnight.
+
+## Read the charts
+
+Choose Hour, Day, Week or Month. The bars show severity and the line shows total flagged rows for the same periods. Only periods with flags appear. Missing periods can mean missing data. Select a bar, point or weekday and hour cell, then select a record ID to open its evidence. Reset to see all linked rows again.
+
+A daily spike requires five or more flags and at least twice the average count from the previous seven calendar days. Each prior day must have at least one matching flag. This provisional rule can miss spikes when activity is sparse. It measures volume and does not establish fraud or change risk scores.
+
+## Section by section testing
+
+Use the demo first and repeat each check with the 100,000-row synthetic workbook using default rules. Reset between checks. Record the expected result, actual result, any confusing wording and the change to retest.
+
+| Section | Check | Expected result |
+| --- | --- | --- |
+| Start and upload | Open the demo, then load the workbook once | 111 demo flags. The workbook has 2,659 flagged rows in 2,645 cases. |
+| Monitoring | Select Severe and replay a source | 9 demo flags or 100 workbook flags across sources. Replay counts follow the selected source and position. |
+| Fraud Analytics | Change intervals and choose a day or heatmap cell | Matching rows fall within the chosen time. The selection stays active across sections. |
+| Investigations | Open a matching record and compare its ID and evidence | The selected row opens even in a grouped case. |
+| Team workload | Compare team totals with the queue | Demo assignments and suggested file teams have different meanings. Count each case once. |
+| Employee activity | Filter one employee and check individual rows | Every matching row belongs to the selected employee. |
+| Executive overview | Check amounts by currency and source | Overlapping amounts stay separate. Flagged value does not establish loss. |
+| Reports | Compare the JSON record count with the selection | Counts agree. Reset restores the full review. |
+
+A small repeatable spike test uses 13 adjustments for one customer and employee at 02:00, each for KES 77,000. Use one per day on July 1 through 7, 2026, and six on July 8. Give each a unique ID. With the default working hours, July 8 should show six flags against an average of one. Those six rows should open as one case.
+
 ## Follow a case through the demo
 
 | Profile | Try this |
