@@ -34,6 +34,10 @@ Open the sidebar menu for navigation labels. Switch between dark and light using
 
 ## Prepare your own files
 
+One data row plus column headers is enough to begin. Checks run only where the necessary fields and evidence exist. Repeated activity needs more history.
+
+Auto mode replaces files or sheets with matching names and adds new tables. A full seven-table upload or a new upload after using the sample replaces the previous selection. Use **Next upload** to replace everything explicitly or add separate tables. Export your notes before changing data.
+
 Download the blank Excel workbook or CSV templates from the upload screen. Use one table per type. Start with the records you have and read **Check coverage** for skipped tests.
 
 | Question | Useful tables |
