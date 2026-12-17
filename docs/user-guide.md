@@ -8,7 +8,7 @@ Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the downl
 
 Choose **Take a quick tour** for a five-step introduction. **About SentinelPay** explains why the project exists. Database monitoring is coming soon.
 
-For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Run available checks**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
+For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Validate data**, then **Run fraud analysis**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
 
 ### Save and resume a review
 
@@ -16,7 +16,7 @@ For a quick test, download **Sample data · ZIP**. Choose **Choose files**, sele
 
 Open **Recent sessions** on Home in the same browser profile and original app location. **Resume** reruns the checks and restores your saved notes. **Delete** removes that saved copy. Clearing the current review does not delete saved copies. Storage limits, private browsing, clearing site data or moving the app can prevent recovery. Export important findings separately. Demo changes last only in the current tab.
 
-The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Run available checks**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
+The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Validate data**, then **Run fraud analysis**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
 
 Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. **Payment monitoring** opens at the end of the historical review. Choose Adjustments, Ledger or Transactions to view one source at a time. The same payment can appear in several tables. Processed and flagged counts follow the selected source and replay position. The daily summary covers all flagged rows in the full review.
 
@@ -70,11 +70,18 @@ A small repeatable spike test uses 13 adjustments for one customer and employee 
 Open the sidebar menu for navigation labels. Switch between dark and light using the sun or moon in the header. Choose **Settings** to change the practice name for the current session. **Reports** follows the selected workspace.
 
 
+## Upload in four steps
+
+1. **Upload.** Drop the files in the upload area or browse. SentinelPay streams CSV records and reads Excel workbooks automatically. You can combine them within the overall million-row limit. Browser memory can restrict large reviews.
+2. **Map columns.** Confirm IDs and preview up to ten records per table. Save mapping stores table types and headers in this browser. Applying it matches column names even if their order changes. Use Delete mapping to remove a preset.
+3. **Set rules.** Nairobi is the initial timezone. Timestamps with Z or an explicit UTC offset are converted into the selected zone. Timestamps without offsets keep their recorded local time. Default checks and thresholds are locked in the interface. Testing mode allows experiments. It does not enforce staff permissions. Additional rules add points without removing default findings. They support amount comparisons in a named currency or exact employee and customer IDs on mapped fields.
+4. **Review.** Choose Validate data. Quality equals valid records divided by all data records. Missing tables can still leave checks unavailable. Download excluded rows for the source, record number, reason, headers and original values. Correct the source files and repeat or run analysis on valid rows. Structural errors such as unreadable archives stop the import. The progress indicator and Cancel analysis control cover validation and detection.
+
 ## Review a sample file
 
 1. Choose **Upload data**, then **Try sample files**.
 2. Check the suggested column mappings and keep the default settings.
-3. Select **Run available checks**. Three flagged adjustments appear in one case because the customer, currency and day match.
+3. Select **Validate data**, then **Run fraud analysis**. Three flagged adjustments appear in one case because the customer, currency and day match.
 4. Open the case and use **Next row** to inspect the other credits. The smaller credit with reported funds available comes first. Verify its current status before recommending a hold.
 5. Tick the checks you complete, write a note and choose **Case PDF**. Export the checklist log before changing inputs or rerunning.
 
@@ -99,8 +106,8 @@ Use one header row, plain values and stable IDs stored as text. Use local timest
 
 | Import mode | Formats | Limits across tables |
 | --- | --- | --- |
-| Standard | CSV, XLSX or ZIP containing either | 120,000 data rows. Each file up to 10 MB. Expanded workbook XML up to 60 MB. |
-| Large import | CSV or ZIP containing CSV | 1,000,000 data rows and 250 MB combined. Browser memory can limit large jobs. |
+| Automatic workbook import | XLSX or ZIP containing Excel | 120,000 data rows. Each file up to 10 MB. Expanded workbook XML up to 60 MB. |
+| Automatic streaming | CSV or ZIP containing CSV | 1,000,000 data rows and 250 MB combined. Browser memory can limit large jobs. |
 
 ZIPs must be unencrypted and contain supported files. Nested archives are unsupported. The database ZIP from notebook 03 belongs in Colab.
 
