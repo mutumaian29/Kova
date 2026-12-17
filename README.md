@@ -12,9 +12,15 @@ This self-contained snapshot uses the 2,009 synthetic manual credits and 111 fla
 
 Choose **Upload your data** in the downloaded HTML file. Try sample files or download blank CSV and Excel templates. Select one or more files, review column mappings and thresholds, then run available checks. Expand coverage and quality details before interpreting results. The upload queue is independent of the demo. It exports a PDF review and a JSON file with exact identifiers and amounts in hundredths.
 
+### Guided investigations in V3
+
+An executive summary opens after the checks. The immediate queue prioritises reported recovery opportunities, severe scores, possible duplicate credits and denied permissions. The optional recoverable_amount field on Adjustments or Ledger represents funds linked to that specific credit. Verify availability before any decision. A withdrawal record alone cannot establish recoverability.
+
+Select a case to see recommended teams, evidence sources and a checklist for each row. Groups use customer, currency and calendar day. Without that information the app uses reference and currency or a single record. These groups are review aids. All flagged rows remain accessible. Export executive, immediate and case PDFs or save the checklist log before rerunning. Notes live in memory. Large numbers of flags require additional browser memory.
+
 You can also select an ordinary ZIP directly. Standard mode accepts CSV and XLSX inside a ZIP. Large import accepts zipped CSV files. Limits apply after extraction. Keep one table per type. Password-protected archives, nested ZIPs and DuckDB archives are unsupported. Review the suggested mappings before analysis.
 
-Use only authorised anonymised inputs. Processing is local in the browser. Standard mode accepts Excel or CSV up to 120,000 combined rows, 10 MB per file and 60 MB of expanded workbook XML. Large import reads up to 1,000,000 combined CSV rows and 250 MB on a desktop browser. Use one file per table in large mode. The bulk PDF and queue preview up to 150 flags and 25 exclusions. Export JSONL for all findings. Available memory and file complexity affect capacity.
+Use only authorised anonymised inputs. Processing is local in the browser. Standard mode accepts Excel or CSV up to 120,000 combined rows, 10 MB per file and 60 MB of expanded workbook XML. Large import reads up to 1,000,000 combined CSV rows and 250 MB on a desktop browser. Use one file per table in large mode. The detailed bulk PDF and individual flag preview show up to 150 flags and 25 exclusions. The guided queue covers all flags. Export JSONL for all findings. Available memory and file complexity affect capacity.
 
 Use one table per type, plain values, local timestamps and the final payment status. Currency totals stay separate. The KES limit applies only to KES. Enter additional limits to check other currencies. Approval, provider, duplicate, transaction, permission, shift and frequency checks depend on mapped fields. Withdrawal summaries are customer context only. Never add flagged totals across tables. Missing or excluded records can cause gaps and no flag proves misconduct.
 
