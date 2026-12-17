@@ -6,14 +6,14 @@ I’m [Ian Mutuma](https://github.com/mutumaian29), a payments operations specia
 
 SentinelPay compares provider records, wallet entries and staff approvals. It shows investigators which credits to review, why they were flagged and where to look for evidence.
 
-**[Download the offline app](https://github.com/mutumaian29/SentinelPay/raw/refs/heads/main/web/SentinelPay.zip)** · [Read the user guide](docs/user-guide.md) · [Try the first example in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/01_proof_of_concept.ipynb)
+**[Download SentinelPay V4](https://github.com/mutumaian29/SentinelPay/raw/refs/heads/main/web/SentinelPay.zip)** · [Read the user guide](docs/user-guide.md) · [Try the first example in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/01_proof_of_concept.ipynb)
 
 ![SentinelPay investigation queue with priority, amount, employee, owner and review deadline for each flagged credit](docs/images/case-queue.png)
 
 ## Try your first investigation
 
 1. Extract the downloaded ZIP and open **SentinelPay.html** in Chrome or Edge. The demo runs offline without an account.
-2. Choose **Fraud analyst**, search for `T12719` and open the transaction.
+2. Choose **Explore demo**. Case `T12719` opens in the investigation workspace. Use the search box to find it again.
 3. The associate credited **KES 10,000** within their approval limit. The provider records show no successful payment. What would you check before closing the case?
 
 <details>
@@ -26,6 +26,10 @@ The associate’s limit tells me who can approve the amount. It doesn’t tell m
 [See the case panel](docs/images/first-case.png)
 
 </details>
+
+## Review the shift
+
+Open the sidebar menu to show the navigation labels. Use **Team workload** to hand over a case or **Executive overview** to compare the value under review with documented losses. **Live monitoring** replays synthetic credits. The database screen is a setup preview only. The app never connects to a database or changes balances.
 
 ## What the demo found
 

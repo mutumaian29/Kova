@@ -6,23 +6,27 @@
 
 Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
 
-The demo uses synthetic records. **Upload your data** opens a separate workspace. Uploaded rows never join the demo queue.
+The demo uses synthetic records. **Upload data** opens a separate workspace. Uploaded rows never join the demo queue.
 
 ## Follow a case through the demo
 
 | Profile | Try this |
 | --- | --- |
-| Fraud analyst | Search for `T12719`. Open it, select **Request evidence**, enter a reason and save. |
-| Team leader | Find the same case, choose another investigator and document the handover. |
-| Executive | Compare the flagged value with the share of manual credits flagged for each employee. The two rankings can differ. |
+| Fraud analyst | Choose **Explore demo** and open `T12719`. Enter a reason under **Case notes**, then select **Request evidence**. |
+| Team leader | Open **Team workload**, find the case and tick its box. Choose a new owner, enter the reason and select **Reassign selected**. |
+| Executive | Use the period filter and export a PDF. Open **Employee activity** to compare monthly flag rates. |
 
 ![Case T12719 showing the missing payment evidence and the approval within the associate limit](images/first-case.png)
 
-**Transaction replay** shows the historical credits in batches. It leaves the queue unchanged. **+15 min** advances the simulated review clock. The role selector is for practice and provides no access protection.
+**Live monitoring** opens at a sample alert. Choose **Restart** then **Play feed** to replay from the beginning. It leaves the queue unchanged. **+15 min** advances the simulated review clock. The role selector is for practice and provides no access protection.
+
+Open the sidebar menu for navigation labels. Switch between dark and light using the sun or moon in the header. Choose **Settings** to change the practice name for the current session. **Reports** exports the demo log or reports for the most recent file review.
+
+**Connect a database** is an offline preview with fictional configuration values. **Simulate connection check** only walks through the proposed setup. No server is contacted and no credentials are collected.
 
 ## Review a sample file
 
-1. Choose **Upload your data**, then **Try sample files**.
+1. Choose **Upload data**, then **Try sample files**.
 2. Check the suggested column mappings and keep the default settings.
 3. Select **Run available checks**. Three flagged adjustments appear in one case because the customer, currency and day match.
 4. Open the case and use **Next row** to inspect the other credits. The smaller credit with reported funds available comes first. Verify its current status before recommending a hold.
