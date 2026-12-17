@@ -8,7 +8,7 @@ Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the downl
 
 Choose **Take a quick tour** for a five-step introduction. **About SentinelPay** explains why the project exists. Database monitoring is coming soon.
 
-For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Validate data**, then **Run fraud analysis**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
+For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
 
 ### Save and resume a review
 
@@ -16,7 +16,7 @@ For a quick test, download **Sample data · ZIP**. Choose **Choose files**, sele
 
 Open **Recent sessions** on Home in the same browser profile and original app location. **Resume** reruns the checks and restores your saved notes. **Delete** removes that saved copy. Clearing the current review does not delete saved copies. Storage limits, private browsing, clearing site data or moving the app can prevent recovery. Export important findings separately. Demo changes last only in the current tab.
 
-The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Validate data**, then **Run fraud analysis**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
+The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
 
 Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. **Payment monitoring** opens at the end of the historical review. Choose Adjustments, Ledger or Transactions to view one source at a time. The same payment can appear in several tables. Processed and flagged counts follow the selected source and replay position. The daily summary covers all flagged rows in the full review.
 
@@ -75,13 +75,27 @@ Open the sidebar menu for navigation labels. Switch between dark and light using
 1. **Upload.** Drop the files in the upload area or browse. SentinelPay streams CSV records and reads Excel workbooks automatically. You can combine them within the overall million-row limit. Browser memory can restrict large reviews.
 2. **Map columns.** Confirm IDs and preview up to ten records per table. Save mapping stores table types and headers in this browser. Applying it matches column names even if their order changes. Use Delete mapping to remove a preset.
 3. **Set rules.** Nairobi is the initial timezone. Timestamps with Z or an explicit UTC offset are converted into the selected zone. Timestamps without offsets keep their recorded local time. Default checks and thresholds are locked in the interface. Testing mode allows experiments. It does not enforce staff permissions. Additional rules add points without removing default findings. They support amount comparisons in a named currency or exact employee and customer IDs on mapped fields.
-4. **Review.** Choose Validate data. Quality equals valid records divided by all data records. Missing tables can still leave checks unavailable. Download excluded rows for the source, record number, reason, headers and original values. Correct the source files and repeat or run analysis on valid rows. Structural errors such as unreadable archives stop the import. The progress indicator and Cancel analysis control cover validation and detection.
+4. **Review.** Choose Validate data. Review validity, completeness and detection coverage separately. Missing tables can still leave checks unavailable. Download excluded rows for the source, record number, reason, headers and original values. Correct the source files and repeat or run analysis on valid rows. Structural errors such as unreadable archives stop the import. The progress indicator and Cancel analysis control cover validation and detection.
+
+## Check changes before analysis
+
+- Confirm duplicate or similar headers by their numbered positions. For example, if two columns say Amount, compare the values and select the intended column before confirming.
+- The reviewer can remove recognised currency markers and grouped thousands separators such as the comma in a quoted CSV value of "KES 100,000.00". It expects a decimal point. Conflicting currencies and unsupported number formats are excluded. A bare dollar sign requires confirmation against the mapped or default currency.
+- For ambiguous calendar dates, choose day first or month first for that table. If different formats are mixed, correct the source first. A missing time requires an explicit midnight assumption or exclusion. Midnight may affect shift and frequency flags.
+- Apply decisions and validate again. The preview shows the first 20 changed values. Download the CSV for all changes and check the originals before accepting. The log lists the source, table, data record, column position, field, original and reviewed values, action and validation result. Record numbers count nonblank data records after the header. Spreadsheet-sensitive text may carry a leading apostrophe in CSV exports. Treat these files as sensitive.
+- Go back to change a decision. The app does not rewrite the source files. Reports also provides the correction log after an unfiltered review.
+
+### Understand the three scores
+
+**Validity** is the percentage of records that passed checks on mapped fields. **Completeness** is the percentage of populated template field positions for supplied tables, excluding recoverable amounts. **Detection coverage** counts the eight available built-in checks, including withdrawal context. Custom rules appear separately.
+
+An adjustment ID alone can pass validation while providing only one of seven fields and zero checks. If no direct rule can evaluate a valid row, you can download a quality-only report or return to the setup. No fraud result is generated. Correcting missing provider records may change later findings.
 
 ## Review a sample file
 
 1. Choose **Upload data**, then **Try sample files**.
 2. Check the suggested column mappings and keep the default settings.
-3. Select **Validate data**, then **Run fraud analysis**. Three flagged adjustments appear in one case because the customer, currency and day match.
+3. Select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. Three flagged adjustments appear in one case because the customer, currency and day match.
 4. Open the case and use **Next row** to inspect the other credits. The smaller credit with reported funds available comes first. Verify its current status before recommending a hold.
 5. Tick the checks you complete, write a note and choose **Case PDF**. Export the checklist log before changing inputs or rerunning.
 
