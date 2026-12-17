@@ -6,7 +6,7 @@
 
 Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
 
-The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Return through **Upload data** to resume the review in the same tab.
+The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Run available checks**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears your data.
 
 Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. Monitoring shows a historical snapshot of flagged activity. Upload a fresh extract to update it.
 
