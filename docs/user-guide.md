@@ -6,7 +6,17 @@
 
 Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
 
-The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Run available checks**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears your data.
+Choose **Take a quick tour** for a five-step introduction. **About SentinelPay** explains why the project exists. Database monitoring is coming soon.
+
+For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Run available checks**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
+
+### Save and resume a review
+
+**Save review** on a file dashboard creates a separate copy in browser storage. The copy includes imported records, mappings, settings, checklist notes and filters. There is no automatic saving. Use only a private browser profile. Anyone with access to that profile may be able to read saved material. Use synthetic or authorised anonymised data.
+
+Open **Recent sessions** on Home in the same browser profile and original app location. **Resume** reruns the checks and restores your saved notes. **Delete** removes that saved copy. Clearing the current review does not delete saved copies. Storage limits, private browsing, clearing site data or moving the app can prevent recovery. Export important findings separately. Demo changes last only in the current tab.
+
+The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Run available checks**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
 
 Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. **Payment monitoring** opens at the end of the historical review. Choose Adjustments, Ledger or Transactions to view one source at a time. The same payment can appear in several tables. Processed and flagged counts follow the selected source and replay position. The daily summary covers all flagged rows in the full review.
 
@@ -59,7 +69,6 @@ A small repeatable spike test uses 13 adjustments for one customer and employee 
 
 Open the sidebar menu for navigation labels. Switch between dark and light using the sun or moon in the header. Choose **Settings** to change the practice name for the current session. **Reports** follows the selected workspace.
 
-**Connect a database** is an offline preview with fictional configuration values. **Simulate connection check** only walks through the proposed setup. No server is contacted and no credentials are collected.
 
 ## Review a sample file
 
@@ -106,6 +115,6 @@ ZIPs must be unencrypted and contain supported files. Nested archives are unsupp
 
 Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Case PDF** for evidence and notes. The detailed bulk PDF previews up to 150 flagged rows and 25 exclusions. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
 
-Notes and case changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
+Demo work and unsaved changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
 
 The app processes files locally. It includes Papa Parse and fflate with their licence notices. It does not connect to a payment provider or move funds.
