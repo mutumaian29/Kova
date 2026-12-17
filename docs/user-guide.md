@@ -1,0 +1,66 @@
+# Using SentinelPay
+
+[Back to the project](../README.md) · [Download the offline app](https://github.com/mutumaian29/SentinelPay/raw/refs/heads/main/web/SentinelPay.zip) · [Notebook guide](notebooks.md)
+
+## Open the app
+
+Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
+
+The demo uses synthetic records. **Upload your data** opens a separate workspace. Uploaded rows never join the demo queue.
+
+## Follow a case through the demo
+
+| Profile | Try this |
+| --- | --- |
+| Fraud analyst | Search for `T12719`. Open it, select **Request evidence**, enter a reason and save. |
+| Team leader | Find the same case, choose another investigator and document the handover. |
+| Executive | Compare the flagged value with the share of manual credits flagged for each employee. The two rankings can differ. |
+
+![Case T12719 showing the missing payment evidence and the approval within the associate limit](images/first-case.png)
+
+**Transaction replay** shows the historical credits in batches. It leaves the queue unchanged. **+15 min** advances the simulated review clock. The role selector is for practice and provides no access protection.
+
+## Review a sample file
+
+1. Choose **Upload your data**, then **Try sample files**.
+2. Check the suggested column mappings and keep the default settings.
+3. Select **Run available checks**. Three flagged adjustments appear in one case because the customer, currency and day match.
+4. Open the case and use **Next row** to inspect the other credits. The smaller credit with reported funds available comes first. Verify its current status before recommending a hold.
+5. Tick the checks you complete, write a note and choose **Case PDF**. Export the checklist log before changing inputs or rerunning.
+
+## Prepare your own files
+
+Download the blank Excel workbook or CSV templates from the upload screen. Use one table per type. Start with the records you have and read **Check coverage** for skipped tests.
+
+| Question | Useful tables |
+| --- | --- |
+| Who made repeated credits to the same customer? | Adjustments |
+| Did a second person approve the amount before posting? | Adjustments and Approvals |
+| Did the provider receive the money? | PSP and Ledger, Adjustments or Transactions |
+| Was a deposit posted more than once? | Ledger with transaction references |
+| Did staff have permission and work within their listed hours? | Adjustments and Employees |
+| Did the customer withdraw funds? | Withdrawals and a table with customer IDs |
+
+Use one header row, plain values and stable IDs stored as text. Use local timestamps such as `2026-08-12 09:00:00`. Keep positive amounts free of thousands separators. Supply final payment statuses. Use the optional `recoverable_amount` only for the portion of the specific credit reported available. A customer's withdrawal history or total balance cannot establish that amount.
+
+| Import mode | Formats | Limits across tables |
+| --- | --- | --- |
+| Standard | CSV, XLSX or ZIP containing either | 120,000 data rows. Each file up to 10 MB. Expanded workbook XML up to 60 MB. |
+| Large import | CSV or ZIP containing CSV | 1,000,000 data rows and 250 MB combined. Browser memory can limit large jobs. |
+
+ZIPs must be unencrypted and contain supported files. Nested archives are unsupported. The database ZIP from notebook 03 belongs in Colab.
+
+## Interpret the results
+
+- Review excluded rows first. A missing export can make a valid payment appear unsupported.
+- Set separate approval limits for each currency. The default KES 100,000 threshold applies only to KES.
+- Check reported recovery opportunities first. Severe scores, possible duplicates and denied permissions also enter immediate review. Recommended teams and checklists guide a human decision.
+- The app groups flags by customer, currency and day. When details are missing it uses the reference and currency or keeps the row separate. One payment can appear in multiple sources. Avoid adding their totals.
+
+## Save your work
+
+Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Case PDF** for evidence and notes. The detailed bulk PDF previews up to 150 flagged rows and 25 exclusions. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
+
+Notes and case changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
+
+The app processes files locally. It includes Papa Parse and fflate with their licence notices. It does not connect to a payment provider or move funds.
