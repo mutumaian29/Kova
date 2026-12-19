@@ -157,3 +157,29 @@ Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **
 Demo work and unsaved changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
 
 The app processes files locally. It includes Papa Parse and fflate with their licence notices. It does not connect to a payment provider or move funds.
+
+## Investigate an unsupported credit
+
+These rules apply to uploaded records. The built-in demo uses a fixed set of historical cases. Match posted credits to the final provider extract by transaction ID. Check the currency and amount separately. If Ledger and Adjustments are both present, Kova checks both against the PSP when the necessary columns exist. The same payment can appear in both sources.
+
+| Provider evidence | Points | First action |
+| --- | ---: | --- |
+| Missing or unusable match | 4 | Check the export period, exclusions, reference and reason for credit. |
+| Pending | 4 | Look for a later callback or settlement. |
+| Failed or rejected | 5 | Check retries and confirm the wallet posting. |
+| Reversed | 6 | Match the reversal to the original payment and wallet debit. |
+| Explicit non-receipt, supplied as `not_received` | 8 | Verify the provider response and escalate immediately. |
+
+A missing PSP file leaves the check unavailable. Never use `not_received` for a missing row. Kova relies on the supplied status and cannot contact the provider.
+
+A later unsupported adjustment from the same employee within 24 hours adds four points, even across customers. The five rows above define unsupported for this rule. A successful withdrawal within 30 minutes after a flagged adjustment or ledger credit adds four points regardless of amount. Both timestamps, the customer and currency must match the rule. This is a timing signal. The customer may have used an earlier balance. Scores stop at 10. The default High threshold is 4 and Severe starts at 8. These time windows are prototype settings for testing.
+
+For failed, rejected, reversed or explicitly unreceived posted credits, Kova recommends that authorised Payments staff assess a temporary hold. A rapid withdrawal with a missing or pending match also prompts an assessment. Check for reversals, current available funds and existing holds. Kova cannot freeze funds.
+
+### Record a financial outcome
+
+In Investigations, open a flagged row and select **Record verified amounts**. Enter gross confirmed loss, any confirmed recovery and a supporting reference. Leave unknown recovery blank. The available balance is separate from actual recovery. Kova checks the amounts and requires a reference. The investigator verifies the evidence. Save the review to retain entries or export the checklist log. Use the executive report for totals by source and currency. Avoid recording the same loss against overlapping rows.
+
+### Repeat the small-value test
+
+Upload [Kova_Test_4.11.zip](Kova_Test_4.11.zip) with the default rules. Expect nine flagged adjustments, including three Severe cases. A0 has a KES 1 withdrawal exactly 30 minutes later. A5 repeats unsupported activity and A4 has explicit non-receipt. A8 is one second outside the window. A9 contains a different currency, an earlier withdrawal and a failed withdrawal. None should increase its score. A7 has a matching receipt and should stay clear.
