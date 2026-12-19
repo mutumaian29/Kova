@@ -36,9 +36,9 @@ Open **Recent sessions** on Home in the same browser profile and original app lo
 
 The demo uses synthetic records. **Upload data** opens a separate workspace. Once you select Upload data, the sidebar uses your file review until you select **Demo** or **Open demo**. Run the checks to populate the screens. Choose your files once and select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. Investigations opens automatically. Every review screen uses the same results in this tab. Use **Manage files** to change inputs or rules. From Home, choose **Resume review** to return after exploring the demo. Refreshing or closing the tab clears unsaved changes.
 
-Investigations, notifications and reports use grouped cases from the current review. Team workload suggests a lead team for each case. It cannot infer investigator assignments or deadlines. Employee activity counts flagged rows with staff IDs. **Payment monitoring** opens at the end of the historical review. Choose Adjustments, Ledger or Transactions to view one source at a time. The same payment can appear in several tables. Processed and flagged counts follow the selected source and replay position. The daily summary covers all flagged rows in the full review.
+Investigations, notifications and reports use grouped cases from the current review. Team workload counts open Fraud cases and supporting tasks. Employee activity counts flagged rows with staff IDs. **Payment monitoring** opens at the end of the historical review. Choose Adjustments, Ledger or Transactions to view one source at a time. The same payment can appear in several tables. Processed and flagged counts follow the selected source and replay position. The daily summary covers all flagged rows in the full review.
 
-Choose **Restart** and **Play feed**, or drag the slider. Rows without timestamps appear first in file order. Findings use the complete extract, including later evidence. Replay cannot establish what was known at the time of a payment. **Open investigation** selects the corresponding flagged record in its case. Select **Investigation brief and downloads** for the full review summary. Employee adjustment rates use usable adjustment rows for that employee. The activity table lists employees with flags.
+Choose **Restart** and **Play feed**, or drag the slider. Rows without timestamps appear first in file order. Findings use the complete extract, including later evidence. Replay cannot establish what was known at the time of a payment. **Open investigation** selects the corresponding flagged record in its case. Select **Coverage and downloads** for the full review summary. Employee adjustment rates use usable adjustment rows for that employee. The activity table lists employees with flags.
 
 For testing, begin with synthetic records or authorised, anonymised extracts. Compare a known case against the source records. Check excluded rows and skipped rules before interpreting a low flag count. Export notes before changing files or refreshing.
 
@@ -66,7 +66,7 @@ Use the demo first and repeat each check with the 100,000-row synthetic workbook
 | Monitoring | Select Severe and replay a source | 9 demo flags or 100 workbook flags across sources. Replay counts follow the selected source and position. |
 | Fraud Analytics | Change intervals and choose a day or heatmap cell | Matching rows fall within the chosen time. The selection stays active across sections. |
 | Investigations | Open a matching record and compare its ID and evidence | The selected row opens even in a grouped case. |
-| Team workload | Compare team totals with the queue | Demo assignments and suggested file teams have different meanings. Count each case once. |
+| Team workload | Compare team totals with the queue | Count supporting tasks separately from Fraud cases. |
 | Employee activity | Filter one employee and check individual rows | Every matching row belongs to the selected employee. |
 | Executive overview | Check amounts by currency and source | Overlapping amounts stay separate. Flagged value does not establish loss. |
 | Reports | Compare the JSON record count with the selection | Counts agree. Reset restores the full review. |
@@ -170,6 +170,34 @@ Use one header row, plain values and stable IDs stored as text. Use local timest
 
 ZIPs must be unencrypted and contain supported files. Nested archives are unsupported. The database ZIP from notebook 03 belongs in Colab.
 
+## Work an uploaded investigation
+
+![Kova showing the summary and queue after the KES 150,000 simulation](images/investigations.png)
+
+The summary covers the current dashboard selection. Queue search and state controls narrow the list below it. Potential exposure represents flagged amounts, even after closure. Confirmed losses and recoveries use entries with evidence references. Partial totals show the number of recorded rows. Keep sources and currencies separate.
+
+Open a case for quick review. **Full page** expands it without losing your queue. A case ID belongs to one grouped investigation. Reopening the saved review retains it. A fresh analysis creates new cases. Even if a filter matches one row, the case includes all linked rows.
+
+| Area | What to do |
+| --- | --- |
+| Review | Check references, posting times, flags and suggested actions. Use the row controls for related postings. Record financial outcomes separately. |
+| Workflow | Fraud owns the case. Add a request for Payments, Finance or Technical Support and record the response. Tasks stay local. |
+| Evidence | Attach an authorised file and description. Use PDF, PNG, JPEG, TXT or CSV up to 10 MB per file. |
+| Timeline | Read actions in order and export events as JSON. The timeline uses UTC. Deadlines appear in the review timezone. |
+| Customer and employee history | Check linked usable adjustments, ledger postings, transactions and withdrawals in the entire upload. Employee matches include mapped approvers. Missing identifiers limit what appears. |
+
+Use **Under investigation**, **Awaiting PSP** or **Escalated** while work continues. To close, complete outstanding tasks, choose a separate outcome and record a reason. Reopening clears the current outcome and preserves the earlier decision in the timeline.
+
+### Trial resolution deadlines
+
+The clock starts when the file review creates the case. Severe cases receive 1 hour, High 4 hours and Low 24 hours. A recovery lead, rapid withdrawal or hold assessment caps the target at 30 minutes. Reporting an existing customer restriction reduces the remaining time to at most 15 minutes. Waiting for a PSP does not pause the clock. Expiry flags a delay without deciding the case or moving funds. These test values need calibration against actual recovery windows.
+
+### Keep the record
+
+Close the drawer and select **Save review**. Reopen the saved copy from Home in the same browser profile. Save again after changes. Each save creates a snapshot. Unsaved work disappears on refresh. Anyone with access to that browser profile may read the records. Storage quotas can prevent a save.
+
+There are no timeline edit or delete controls. The offline app cannot guarantee immutable records, authenticate reviewers or enforce access controls. Browser storage, device time and local identities can be changed. The log export includes file descriptions and names. It omits attachment contents. Use synthetic evidence for practice.
+
 ## Interpret the results
 
 - Review excluded rows first. A missing export can make a valid payment appear unsupported.
@@ -179,7 +207,7 @@ ZIPs must be unencrypted and contain supported files. Nested archives are unsupp
 
 ## Save your work
 
-Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Case PDF** for evidence and notes. The detailed bulk PDF previews up to 150 flagged rows and 25 exclusions. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
+Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Case PDF** for evidence and notes. PDFs summarise findings and omit attached files. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
 
 Demo work and unsaved changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
 
