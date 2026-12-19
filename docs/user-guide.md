@@ -142,7 +142,7 @@ An adjustment ID alone can pass validation while providing only one of seven fie
 2. Check the suggested column mappings and keep the default settings.
 3. Select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. Three flagged adjustments appear in one case because the customer, currency and day match.
 4. Open the case and use **Next row** to inspect the other credits. The smaller credit with reported funds available comes first. Verify its current status before recommending a hold.
-5. Tick the checks you complete, write a note and choose **Case PDF**. Export the checklist log before changing inputs or rerunning.
+5. Record findings for each row. For a closed case, open **Report** to review and sign the PDF. Export the checklist log before changing inputs or rerunning.
 
 ## Prepare your own files
 
@@ -212,7 +212,22 @@ Open a case for quick review. **Full page** expands it without losing your queue
 | Timeline | Read actions in order and export events as JSON. The timeline uses UTC. Deadlines appear in the review timezone. |
 | Customer and employee history | Check linked usable adjustments, ledger postings, transactions and withdrawals in the entire upload. Employee matches include mapped approvers. Missing identifiers limit what appears. |
 
-Use **Under investigation**, **Awaiting PSP** or **Escalated** while work continues. To close, complete outstanding tasks, choose a separate outcome and record a reason. Reopening clears the current outcome and preserves the earlier decision in the timeline.
+### Test investigation controls
+
+![A03 showing a failed provider payment and a matching adjustment amount](images/case-review.png)
+
+Use synthetic data in **Upload data**. The separate walkthrough in Explore demo uses its own workflow.
+
+1. Open A03 in the test upload. Compare T03 and KES 12,500 against the failed provider record. Verify settlement and the wallet posting independently. A failed status alone does not confirm loss. The related case banner covers other flagged cases in this review only.
+2. In **Review**, record a finding and reference for each required check on every row. Only optional steps allow a skip. Choose a reason and add a note. An unresolved check or support task blocks closure.
+3. Open the hold assessment and enter a reason and reference. A03 goes to a different practice team lead for a decision and creates a Payments task. Use **Workflow** to switch practice identities and **Review** to record the response. No messages, restrictions or transfers leave the browser.
+4. In **Financials**, enter verified gross loss, recovery and a reference. For a Low credit scoring 1 to 3 below KES 100,000 with a customer ID, positive reported funds and verified outstanding loss, a credit request simulates a 15-minute hold for up to the smaller amount. Account requests and other ineligible amounts escalate. Release or resolve open requests before closure.
+5. In **Conclusion**, record root cause, financial impact and prevention for High, Severe or confirmed fraud. A Low false positive can omit this. In **Workflow** select Closed, an outcome and a reason. A proposed permanent ban, regulatory filing, gross loss of at least KES 100,000 or positive foreign currency loss requires a second reviewer. Severe, unquantified or non-KES confirmed fraud also requires one. The practice team lead must differ from the proposer and assigned investigator. Kova never submits a filing or bans an account.
+6. Open **Report**. Check the generated findings, evidence, decisions and timeline. Regeneration replaces edits, so copy any wording you need first. Edit, sign and export after closure. The signature is a local acknowledgement. Exported attachments are excluded.
+7. To test new evidence, use **Workflow** as a practice team lead within 30 days of closure. Enter the reason and new evidence reference. Reopening retains prior closures and signed reports, resets the checklist and starts a new review deadline. Save a fresh review snapshot before leaving.
+
+These are trial settings for the offline exercise. Role checks rely on the selected name and local clock. The timeline cannot provide tamper-proof auditing.
+
 
 ### Trial resolution deadlines
 
@@ -233,7 +248,7 @@ There are no timeline edit or delete controls. The offline app cannot guarantee 
 
 ## Save your work
 
-Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Case PDF** for evidence and notes. PDFs summarise findings and omit attached files. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
+Use **Executive PDF** for an overview, **Immediate cases PDF** for triage and **Report** inside a closed case for a reviewed, signed investigation PDF. PDFs summarise findings and omit attached files. The guided queue includes all flags. Use JSON or JSONL for the full findings. Monetary fields in those exports use hundredths of a currency unit.
 
 Demo work and unsaved changes live in the current tab. Export before resetting, refreshing or closing it. Exports can include identifiers. Keep them out of public repositories.
 
