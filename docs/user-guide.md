@@ -12,9 +12,15 @@ For a quick test, download **Sample data · ZIP**. Choose **Choose files**, sele
 
 ### Check your column matches
 
-Open each table and compare **Your column** with **Kova field** and **First value**. For example, if the first value in Agent is E01, check that E01 identifies the employee who made the adjustment. An approver ID could look similar.
+Open each table and compare **Your column** with **Kova field** and **Original**. For example, if the first value in Agent is E01, check that E01 identifies the employee who made the adjustment. An approver ID could look similar.
 
 ![Kova comparing the Adjustments file with its expected fields](images/column-mapping.png)
+
+Select ⓘ for an explanation of each field. Compare **Original** with **Kova preview** for the first record. Expand **Preview original records** for up to ten rows. Opening another table closes the previous one. Saved layouts are under **Save or reuse a mapping**.
+
+If a date could be read two ways, choose the order used throughout that table. For 04/12/2026, day first gives 4 December and month first gives 12 April. If unsure, choose **Decide at review**. Validation checks the remaining rows. Correct any mixed formats in the source before relying on the results.
+
+Select **See requirements** to learn which checks the current columns support. For example, removing the adjustment employee ID affects approval, permission, working hours and frequency checks. Validation confirms actual coverage after checking the records and rules.
 
 A full match count means every source column has a place. You still need to check the values and confirm the mapping makes sense.
 
