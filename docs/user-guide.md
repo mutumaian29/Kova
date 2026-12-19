@@ -172,9 +172,35 @@ ZIPs must be unencrypted and contain supported files. Nested archives are unsupp
 
 ## Work an uploaded investigation
 
-![Kova showing the summary and queue after the KES 150,000 simulation](images/investigations.png)
+![Kova showing A03 ahead of A02 at the default KES 100,000 approval limit](images/investigations.png)
 
-The summary covers the current dashboard selection. Queue search and state controls narrow the list below it. Potential exposure represents flagged amounts, even after closure. Confirmed losses and recoveries use entries with evidence references. Partial totals show the number of recorded rows. Keep sources and currencies separate.
+### Read the financial summary
+
+**Flagged value** includes every matching flagged row, even after a case closes. **Potential direct exposure** estimates unsupported posted value at detection. It is a screening estimate. Verify the posting, reference, final settlement, reversals and balance before recording a loss.
+
+For the KijaniPay test, the PSP received KES 100,001 for A02. Its self-approval requires a procedural review. A03 has a failed provider response for KES 12,500. Together they account for KES 112,501 flagged, of which KES 12,500 is potentially exposed. Neither record proves a loss.
+
+| Evidence on a flagged credit | How the estimate works |
+| --- | --- |
+| Failed, rejected, reversed or explicitly unreceived payment | Include the credit amount. |
+| Possible duplicate posting | Include the additional posting once per flagged row. |
+| Successful payment in the same currency | Include only the positive difference between the credit and the provider receipt. |
+| Pending, missing, mismatched currency, missing data or no provider check | Leave the amount unassessed unless there is a separate duplicate flag. |
+| Transaction request without posting evidence | Leave the amount unassessed. |
+
+For example, six KES 100 credits may include one failed payment, one explicit non-receipt and a KES 60 receipt for a KES 100 credit. The estimate is KES 100 + 100 + 40 = 240. A pending response, a missing record and a currency mismatch leave three credits needing verification. The full flagged value is KES 600.
+
+**Procedural flags** cover approval, permission and shift exceptions. A single row can have both a procedural flag and direct exposure. Never add these categories together. Totals are separated by source and currency because one payment can appear in multiple files. Confirmed loss and recovered funds use investigator entries with evidence references. Partial totals show how many rows have entries.
+
+### Work the queue
+
+The upper dashboard filters determine summary totals. Select a card to narrow the queue underneath. **Clear queue filters** keeps the upper dashboard selection. Sort by priority, severity, resolution time, amount within currency or age. Cases open together at import, so age ties use the oldest or newest transaction activity. Closed cases sort last.
+
+The labels describe what to investigate. Approval and permission issues are procedural. Duplicate postings and internal or provider mismatches point to possible technical discrepancies. Explicit non-receipt, repeat unsupported adjustments or a failed, rejected or reversed posting combined with a rapid withdrawal or denied credit permission prompt suspected fraud review. A failed payment alone stays a payment review. Verify the evidence before choosing an outcome.
+
+In **Workflow**, select **Assign to me** or enter a colleague’s name and select **Save assignment**. Clear the field to unassign. **My cases** uses the reviewer ID entered in Set rules, falling back to the practice display name. Changes are recorded in the local timeline. Assignment does not authenticate a user or grant access.
+
+Amber indicates the final quarter of the SLA window. Overdue cases enter **Team lead review** in red. The app checks while open, when returning to the tab and when resuming a saved review. Routing preserves the existing investigator and workflow state. A lead can open **Team workload** and choose **Review escalations**. No external messages are sent and there is no background service after closing the app. Save the review to retain changes.
 
 Open a case for quick review. **Full page** expands it without losing your queue. A case ID belongs to one grouped investigation. Reopening the saved review retains it. A fresh analysis creates new cases. Even if a filter matches one row, the case includes all linked rows.
 
