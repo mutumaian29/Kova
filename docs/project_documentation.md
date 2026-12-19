@@ -1,4 +1,4 @@
-# SentinelPay
+# Kova
 ## Can a balanced deposit report hide an unsupported wallet credit?
 
 Ian Mutuma · 14 December 2026 · Working document v0.1
@@ -111,7 +111,7 @@ The [National Payment System Regulations, 2014](https://www.centralbank.go.ke/wp
 
 ## Phase 4.2 | Employee access and financial authority
 
-PesaFlow allows employees to sign in outside scheduled hours. For each financial action, SentinelPay checks who acted, what their role allowed at that time, and whether the action fell within an authorised work period. A successful login alone does not answer those questions.
+PesaFlow allows employees to sign in outside scheduled hours. For each financial action, Kova checks who acted, what their role allowed at that time, and whether the action fell within an authorised work period. A successful login alone does not answer those questions.
 
 ### Who can act?
 

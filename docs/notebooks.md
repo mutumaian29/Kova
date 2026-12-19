@@ -1,45 +1,45 @@
 # Explore the notebooks
 
-[Back to SentinelPay](../README.md) · [Browser guide](user-guide.md)
+[Back to Kova](../README.md) · [Browser guide](user-guide.md)
 
-For a first run, choose **01** and select **Runtime → Run all** in Colab. For the complete dataset, run **03** in a fresh session and set `download_copy = True` in the last code cell. Keep `SentinelPay_90_days.zip` for the later exercises. The answer key is for evaluation only.
+For a first run, choose **01** and select **Runtime → Run all** in Colab. For the complete dataset, run **03** in a fresh session and set `download_copy = True` in the last code cell. Keep `Kova_90_days.zip` for the later exercises. The answer key is for evaluation only.
 
 ## Start with the payment flow
 
 | Notebook | Run |
 | --- | --- |
-| [01. Investigate a deposit discrepancy](../notebooks/01_proof_of_concept.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/01_proof_of_concept.ipynb) |
-| [02. Set up the wallet database](../notebooks/02_database_setup.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/02_database_setup.ipynb) |
-| [03. Generate 90 days of activity](../notebooks/03_synthetic_data.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) |
+| [01. Investigate a deposit discrepancy](../notebooks/01_proof_of_concept.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb) |
+| [02. Set up the wallet database](../notebooks/02_database_setup.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/02_database_setup.ipynb) |
+| [03. Generate 90 days of activity](../notebooks/03_synthetic_data.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/03_synthetic_data.ipynb) |
 
 ## Investigate discrepancies and compare controls
 
 | Notebook | Run |
 | --- | --- |
-| [04. Reconcile payments and wallet credits](../notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) |
-| [05. Check manual credits and approvals](../notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/05_employee_controls.ipynb) |
-| [06. Review employee behaviour](../notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/06_behavioural_analysis.ipynb) |
-| [07. Verify deposits and compare rules](../notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/07_context_review.ipynb) |
-| [08. Separate payment decisions from case review](../notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/08_hybrid_review.ipynb) |
+| [04. Reconcile payments and wallet credits](../notebooks/04_reconciliation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/04_reconciliation.ipynb) |
+| [05. Check manual credits and approvals](../notebooks/05_employee_controls.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/05_employee_controls.ipynb) |
+| [06. Review employee behaviour](../notebooks/06_behavioural_analysis.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/06_behavioural_analysis.ipynb) |
+| [07. Verify deposits and compare rules](../notebooks/07_context_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/07_context_review.ipynb) |
+| [08. Separate payment decisions from case review](../notebooks/08_hybrid_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/08_hybrid_review.ipynb) |
 
 ## Test speed, customer impact and recovery
 
 | Notebook | Run |
 | --- | --- |
-| [09. Measure decision speed and payment delays](../notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/09_payment_speed.ipynb) |
-| [10. Measure customer impact](../notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/10_customer_impact.ipynb) |
-| [11. The overnight shift](../notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/11_resilience.ipynb) |
-| [12. Incident dashboard](../notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/12_dashboard.ipynb) |
+| [09. Measure decision speed and payment delays](../notebooks/09_payment_speed.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/09_payment_speed.ipynb) |
+| [10. Measure customer impact](../notebooks/10_customer_impact.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/10_customer_impact.ipynb) |
+| [11. The overnight shift](../notebooks/11_resilience.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/11_resilience.ipynb) |
+| [12. Incident dashboard](../notebooks/12_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/12_dashboard.ipynb) |
 
 ## Manage cases and review staff activity
 
 | Notebook | Run |
 | --- | --- |
-| [13. Work the investigation queue](../notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/13_investigations.ipynb) |
-| [14. Employee activity and linked accounts](../notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/14_linked_review.ipynb) |
-| [15. Compare evidence gaps](../notebooks/15_patterns.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/15_patterns.ipynb) |
-| [16. Review approvals](../notebooks/16_approvals.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/16_approvals.ipynb) |
-| [17. Operations dashboard](../notebooks/17_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/17_dashboard.ipynb) |
+| [13. Work the investigation queue](../notebooks/13_investigations.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/13_investigations.ipynb) |
+| [14. Employee activity and linked accounts](../notebooks/14_linked_review.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/14_linked_review.ipynb) |
+| [15. Compare evidence gaps](../notebooks/15_patterns.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/15_patterns.ipynb) |
+| [16. Review approvals](../notebooks/16_approvals.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/16_approvals.ipynb) |
+| [17. Operations dashboard](../notebooks/17_dashboard.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/17_dashboard.ipynb) |
 
 ## Walkthrough
 
@@ -71,19 +71,19 @@ In a separate test, a manual push alone generates no alert. A second posting aga
 
 ### Set up the database
 
-[Open notebook 02 in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/02_database_setup.ipynb) or [read it on GitHub](../notebooks/02_database_setup.ipynb). Run it independently of the first notebook. It installs DuckDB if needed.
+[Open notebook 02 in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/02_database_setup.ipynb) or [read it on GitHub](../notebooks/02_database_setup.ipynb). Run it independently of the first notebook. It installs DuckDB if needed.
 
 Follow a KES 5,000 request that became a verified KES 7,000 deposit. Compare a late message with a second credit, check the KES 100,000 approval threshold and export the example database. The answer key stays in a separate file.
 
 ### Generate 90 days of payment activity
 
-[Open notebook 03 in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/03_synthetic_data.ipynb) or [read the generator](../notebooks/03_synthetic_data.ipynb). Run all cells in a fresh runtime. This notebook includes the database setup.
+[Open notebook 03 in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/03_synthetic_data.ipynb) or [read the generator](../notebooks/03_synthetic_data.ipynb). Run all cells in a fresh runtime. This notebook includes the database setup.
 
 Explore 50,000 requests, including retries, delayed callbacks, withdrawals, awards and manual credits. Set `download_copy = True` in the last code cell to keep the archive. Use pesaflow.duckdb for investigation and reserve answer_key.duckdb for evaluation. The data is fictional and the scenario frequencies are illustrative.
 
 ### Investigate the payments
 
-[Open notebook 04 in Colab](https://colab.research.google.com/github/mutumaian29/SentinelPay/blob/main/notebooks/04_reconciliation.ipynb) or [read the reconciliation steps](../notebooks/04_reconciliation.ipynb). Upload the archive from notebook 03 when prompted. The notebook reads only the operational database.
+[Open notebook 04 in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/04_reconciliation.ipynb) or [read the reconciliation steps](../notebooks/04_reconciliation.ipynb). Upload the archive from notebook 03 when prompted. The notebook reads only the operational database.
 
 Compare each verified receipt with its wallet postings. Review one request in detail and export the findings as CSV files. The comparison assumes one verified payment per successful request. It leaves the answer key closed.
 

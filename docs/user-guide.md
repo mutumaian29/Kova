@@ -1,12 +1,12 @@
-# Using SentinelPay
+# Using Kova
 
-[Back to the project](../README.md) · [Download the offline app](https://github.com/mutumaian29/SentinelPay/raw/refs/heads/main/web/SentinelPay.zip) · [Notebook guide](notebooks.md)
+[Back to the project](../README.md) · [Download the offline app](https://github.com/mutumaian29/Kova/raw/refs/heads/main/web/Kova.zip) · [Notebook guide](notebooks.md)
 
 ## Open the app
 
-Extract the ZIP and open **SentinelPay.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
+Extract the ZIP and open **Kova.html** in a desktop browser. If the download link is unavailable, open [web/index.html](../web/index.html) on GitHub, choose **Download raw file** and open the saved file. Both routes give you the same app.
 
-Choose **Take a quick tour** for a five-step introduction. **About SentinelPay** explains why the project exists. Database monitoring is coming soon.
+Choose **Take a quick tour** for a five-step introduction. **About Kova** explains why the project exists. Database monitoring is coming soon.
 
 For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
 
@@ -72,7 +72,7 @@ Open the sidebar menu for navigation labels. Switch between dark and light using
 
 ## Upload in four steps
 
-1. **Upload.** Drop the files in the upload area or browse. SentinelPay streams CSV records and reads Excel workbooks automatically. You can combine them within the overall million-row limit. Browser memory can restrict large reviews.
+1. **Upload.** Drop the files in the upload area or browse. Kova streams CSV records and reads Excel workbooks automatically. You can combine them within the overall million-row limit. Browser memory can restrict large reviews.
 2. **Map columns.** Confirm IDs and preview up to ten records per table. Save mapping stores table types and headers in this browser. Applying it matches column names even if their order changes. Use Delete mapping to remove a preset.
 3. **Set rules.** Nairobi is the initial timezone. Timestamps with Z or an explicit UTC offset are converted into the selected zone. Timestamps without offsets keep their recorded local time. Default checks and thresholds are locked in the interface. Testing mode allows experiments. It does not enforce staff permissions. Additional rules add points without removing default findings. They support amount comparisons in a named currency or exact employee and customer IDs on mapped fields.
 4. **Review.** Choose Validate data. Review validity, completeness and detection coverage separately. Missing tables can still leave checks unavailable. Download excluded rows for the source, record number, reason, headers and original values. Correct the source files and repeat or run analysis on valid rows. Structural errors such as unreadable archives stop the import. The progress indicator and Cancel analysis control cover validation and detection.

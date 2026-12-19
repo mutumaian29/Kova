@@ -77,7 +77,7 @@ After each posting or batch, check balance continuity, unique fulfilment, hold c
 
 ## Records for the next design stage
 
-Use wallet_ledger for posted movements, journal_lines for balanced accounting, wallet_holds for reservations, manual_adjustments for instructions and approval_records for decisions. Link tickets, evidence, edits, notifications and recoveries through the case and source event. SentinelPay reads these records and raises exceptions. It cannot freeze or debit a wallet.
+Use wallet_ledger for posted movements, journal_lines for balanced accounting, wallet_holds for reservations, manual_adjustments for instructions and approval_records for decisions. Link tickets, evidence, edits, notifications and recoveries through the case and source event. Kova reads these records and raises exceptions. It cannot freeze or debit a wallet.
 
 ## Independent confirmation for deposit credits
 
