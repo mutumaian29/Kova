@@ -6,7 +6,7 @@ I’m [Ian Mutuma](https://github.com/mutumaian29), a payments operations specia
 
 Kova compares provider records, wallet entries and staff approvals. It shows investigators which credits to review, why they were flagged and where to look for evidence.
 
-**[Download Kova V4.8.1](https://github.com/mutumaian29/Kova/raw/refs/heads/main/web/Kova.zip)** · [Read the user guide](docs/user-guide.md) · [Try the first example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb)
+**[Download Kova V4.9](https://github.com/mutumaian29/Kova/raw/refs/heads/main/web/Kova.zip)** · [Read the user guide](docs/user-guide.md) · [Try the first example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb)
 
 ![Kova investigation queue with priority, amount, employee, owner and review deadline for each flagged credit](docs/images/case-queue.png)
 

@@ -10,6 +10,18 @@ Choose **Take a quick tour** for a five-step introduction. **About Kova** explai
 
 For a quick test, download **Sample data · ZIP**. Choose **Choose files**, select the ZIP on the upload screen, review the mappings and select **Validate data**, review and accept any changes, then choose **Run fraud analysis**. With default settings, expect six source rows, three flagged adjustments and one grouped case. The CSV and Excel templates have headers only.
 
+### Check your column matches
+
+Open each table and compare **Your column** with **Kova field** and **First value**. For example, if the first value in Agent is E01, check that E01 identifies the employee who made the adjustment. An approver ID could look similar.
+
+![Kova comparing the Adjustments file with its expected fields](images/column-mapping.png)
+
+A full match count means every source column has a place. You still need to check the values and confirm the mapping makes sense.
+
+* **Confirm** means two headings look alike. Open **Preview original records**, compare the numbered columns, select the correct one and confirm your choice.
+* **Missing ID** or **Used twice** means you need to correct the selection before continuing.
+* **Optional** means you can leave the field blank. For other unmapped fields, check which tests Kova skips during validation.
+
 ### Save and resume a review
 
 **Save review** on a file dashboard creates a separate copy in browser storage. The copy includes imported records, mappings, settings, checklist notes and filters. There is no automatic saving. Use only a private browser profile. Anyone with access to that profile may be able to read saved material. Use synthetic or authorised anonymised data.
