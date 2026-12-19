@@ -95,6 +95,33 @@ Open the sidebar menu for navigation labels. Switch between dark and light using
 3. **Set rules.** Nairobi is the initial timezone. Timestamps with Z or an explicit UTC offset are converted into the selected zone. Timestamps without offsets keep their recorded local time. Default checks and thresholds are locked in the interface. Testing mode allows experiments. It does not enforce staff permissions. Additional rules add points without removing default findings. They support amount comparisons in a named currency or exact employee and customer IDs on mapped fields.
 4. **Review.** Choose Validate data. Review validity, completeness and detection coverage separately. Missing tables can still leave checks unavailable. Download excluded rows for the source, record number, reason, headers and original values. Correct the source files and repeat or run analysis on valid rows. Structural errors such as unreadable archives stop the import. The progress indicator and Cancel analysis control cover validation and detection.
 
+## Compare review rules
+
+![Kova showing enabled checks and missing data](images/rules.png)
+
+**Fraud detection rules** shows what your mapped columns support. Red text explains missing inputs. Select ⓘ to see how points are assigned. Validation confirms which checks can run on usable records. Zero flags does not establish that a payment is legitimate.
+
+Enter your reviewer name or staff ID before editing. Use **Testing mode** for a proposal. Expand **Operational controls** to adjust limits, fallback hours and time windows. The repeat window starts at 24 hours and accepts 1 to 168 whole hours. The rapid withdrawal window starts at 30 minutes and accepts 1 to 1,440 whole minutes. **Risk classification** controls the High and Severe thresholds. Custom checks need a name, description and reason. They can add points only.
+
+**Save as** stores a configuration in this browser. **Load** brings it into a later review. **Restore defaults** resets the working settings, including timezone, additional rules and role overrides. Saved profiles remain available. **Local change history** retains up to 100 events and can be exported as JSON. These settings can contain identifiers, so use anonymised values on a private device. Browser storage can be modified or cleared. Reviewer names are self-reported. This is a training record, not a verified audit trail.
+
+Choose **Validate data**, resolve any date or currency questions and review the final summary. Select **Simulate rules** to compare the proposed rules with the original thresholds, all eight checks enabled where possible, no custom checks and no role overrides. Both runs use the selected timezone, currency scope and primary currency. The baseline uses 100,000 in that primary currency. Compare the individual IDs, then export the full differences if needed. Changed settings require confirmation before running the analysis. A simulation measures changes in alerts. It cannot measure accuracy without known outcomes.
+
+### Try the role comparison
+
+1. Upload [Kova_Role_Test.zip](Kova_Role_Test.zip). Confirm that the Employees table includes **Employee role** and continue to rules.
+2. Enter a reviewer ID, enable **Testing mode** and expand **Operational controls**.
+3. Paste these two example limits, one per line. They are for this exercise only.
+
+```text
+Associate, KES, 50000
+Manager, KES, 150000
+```
+
+4. Select **Validate data**, then **Simulate rules**. Defaults flag A2 at KES 120,000. The proposal flags A1 at KES 60,000 instead. Both runs flag one row. Check that the comparison shows one addition and one removal.
+
+Kova looks up the employee who made the adjustment. A matching role and currency replace the currency limit for that row. Missing or unmatched roles fall back to the currency limit. If no limit exists, the approval check skips that currency. Supply a roster that reflects roles at posting time. A single snapshot cannot reconstruct changes in employment history.
+
 ## Check changes before analysis
 
 - Confirm duplicate or similar headers by their numbered positions. For example, if two columns say Amount, compare the values and select the intended column before confirming.
