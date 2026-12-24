@@ -1,5 +1,11 @@
 # Kova
 
+### [Try the 21-day simulation desk](practice/)
+
+[Download the offline practice app](https://github.com/mutumaian29/Kova/raw/refs/heads/main/practice/index.html) and open it locally. Review five synthetic incident types alongside three ordinary controls each day. Record decisions, compare the practice key and export your own log. Run `node practice/run.cjs` to check all 21 days. This public MVP exercise uses simplified examples and excludes private investigation rules. No real data or live account actions.
+
+### Reconciliation workspace
+
 **A payment provider confirms one deposit. The customer’s wallet gets credited twice. How would you catch it?**
 
 I’m [Ian Mutuma](https://github.com/mutumaian29), a payments operations specialist in Nairobi. I built Kova to explore a question that comes up in payments reconciliation. A deposit report can balance while individual wallet credits still need explaining.
