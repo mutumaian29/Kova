@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kova · Simulation desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#f1f5f9;font:15px/1.55 system-ui}main,header{max-width:1120px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #334155}strong,small{color:#45dcc9}strong{font-size:26px}small{letter-spacing:.08em;font-weight:700}h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-1px;margin:12px 0}h2{margin:0;font-size:20px}p,summary{color:#cbd5e1}button,select,textarea,input{font:inherit;border:1px solid #475569;border-radius:8px;background:#233249;color:white;padding:10px;max-width:100%}button,summary,select{cursor:pointer}button:hover,button.active{border-color:#45dcc9;background:#133d43}.primary{background:#2563eb}section,article{background:#1e293b;padding:20px;border-radius:14px;border:1px solid #334155;margin:14px 0}.grid{display:grid;grid-template-columns:31% 1fr;gap:16px}nav button{display:block;width:100%;margin-top:7px;text-align:left}textarea{width:100%;min-height:80px}label{display:block;margin:14px 0 5px}#feedback{color:#ffcf79;white-space:pre-line}article{min-width:0}pre{overflow:auto;font-size:13px;max-height:240px}a{color:#60a5fa}details{margin:14px 0}footer{padding:15px 0;color:#94a3b8}@media(max-width:720px){.grid{display:block}nav{display:flex;overflow:auto}nav button{min-width:135px}}
+</style>
+<header><strong>Kova</strong><small>SIMULATION DESK / SYNTHETIC ONLY</small><button id="download">Export trial log</button></header>
+<main><div class=row><div><small>PAYMENT INTEGRITY</small><h1>Was this credit justified?</h1></div><select aria-label="Practice day" id="day"></select></div>
+<p>Read the evidence and choose a response. A review signal alone cannot establish misconduct. Each day includes five incidents and three controls.</p>
+<section><div class=row><b id="progress"></b><button id="check">Run engine checks</button></div><div id="bench" role=status></div></section>
+<div class=grid><nav id="list"></nav><article><h2 id="title"></h2><p id="facts"></p><details><summary>Inspect synthetic source rows</summary><pre id="raw"></pre></details>
+<div id="suggestion"></div><form id="form"><label for="decision">Your decision</label><select id="decision" required><option value="">Select a response</option><option>Severe</option><option>High</option><option>One technical incident</option><option>Supported</option></select>
+<label for="finding">Finding and evidence reference</label><textarea id="finding" minlength="8" required placeholder="Which record supports your decision?"></textarea>
+<div class=row><label>Handoffs <input type=number id="hands" min=0 required value=0 style="width:75px"></label><button class=primary>Record decision</button></div></form><p id="feedback" role=status></p><button id="next">Next record →</button></article></div>
+<footer>Local practice only · Unencrypted browser storage · Export before leaving. Timing measures elapsed time on the selected record. Repeat visits can affect it. No account actions.</footer></main>
+<script id="engine">
+function deck(day){
+ if(!Number.isInteger(day)||day<1||day>21)throw Error('Day must be 1–21')
+ const cards=[],n=day-1,unit=1000+100*n
+ function put(code,expected,amount,guide,rows){
+  cards.push({code,expected,amount,guide,rows:rows.map((r,i)=>({id:'D'+day+'-'+('00'+((day*7+code.charCodeAt(0)*13+Number(code.slice(1))*29)%997)).slice(-3)+'-'+(i+1),...r}))})
+ }
+ put('N1','Severe',null,'Preserve database and access logs. Check outflows with Security. Attribution and financial support are unknown.',[{credit:40000+100*n,receipt:null,action:null,campaign:null,log:null}])
+ put('N2','High',0,'Verify identity and profile history. Shared devices alone do not prove collusion.',[{credit:45000+n,receipt:45000+n,maker:'P1',checker:'P2',sharedDevice:day%2===1,newRights:day%2===0}])
+ put('N3','High',4900+n,'Check the original signed message and provider response with Engineering. Count the difference once.',[{credit:5000+n,receipt:100,callback:'success',signature:day%2?'invalid':'replayed'}])
+ const rows=[]
+ for(let i=0;i<60;i++)for(let j=0;j<2;j++)rows.push({customer:'C'+i,ref:'R'+i,receipt:unit,credit:unit,retry:!!j,withdrawal:j&&i%4===0?200:0})
+ put('N4','One technical incident',60*unit,'Group retry postings under one incident. Trace withdrawals separately. Each unique receipt funds one credit.',rows)
+ put('N5','High',0,'Review the change authorisation and audit log. The payment itself is funded.',[{receipt:unit,credit:unit,limitBefore:unit-100,limitAt:unit+100,limitAfter:unit-100}])
+ put('C1','Supported',0,'Application action and independent receipt agree.',[{credit:unit,receipt:unit,action:'manual',callback:'timeout'}])
+ put('C2','Supported',0,'The callback was retried without a second posting.',[{credit:unit,receipt:unit,signature:'valid',retry:true}])
+ put('C3','Supported',0,'The temporary change did not raise the authority needed for this credit.',[{credit:unit,receipt:unit,limitBefore:unit,limitAt:unit+100,limitAfter:unit}])
+ let seed=day*173
+ for(let i=cards.length-1;i>0;i--){seed=seed*16807%2147483647;let j=seed%(i+1);[cards[i],cards[j]]=[cards[j],cards[i]]}
+ return cards
+}
+function evaluate(rows){
+ const x=rows[0],refs=new Map()
+ let gross=0
+ for(const r of rows){gross+=r.credit;refs.set(r.ref,r.receipt)}
+ if(x.receipt==null&&!x.action&&!x.campaign&&!x.log)return ['Severe',null]
+ const excess=Math.max(0,gross-[...refs.values()].reduce((s,v)=>s+v,0))
+ if(rows.length>refs.size&&rows.some(r=>r.retry))return ['One technical incident',excess]
+ if(x.sharedDevice||x.newRights||['invalid','replayed'].includes(x.signature)||(x.limitBefore<x.credit&&x.credit<=x.limitAt&&x.limitAfter===x.limitBefore))return ['High',excess]
+ return ['Supported',excess]
+}
+function simulate(day){
+ const tests=deck(day).map(c=>{
+  const [decision,amount]=evaluate(c.rows)
+  return {code:c.code,decision,amount,pass:c.expected===decision&&c.amount===amount}
+ })
+ return {day,passed:tests.filter(t=>t.pass).length,tests}
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),key='kova-practice-1'
+let records={},d=Math.max(1,Math.min(21,1+Math.floor((Date.now()+10800000-Date.UTC(2026,11,25))/86400000))),cards,index=0,started,elapsed=0,ready=true
+try{records=JSON.parse(localStorage.getItem(key)||'{}')}catch{ready=false}
+for(let i=1;i<=21;i++)el('day').add(new Option('Week '+Math.ceil(i/7)+' · Day '+i,i))
+const current=()=>d+'-'+cards[index].code
+function show(i){
+ index=i
+ const c=cards[i],r=records[current()],a=c.rows[0]
+ el('list').replaceChildren(...cards.map((v,j)=>{
+  const b=document.createElement('button');b.textContent=(records[d+'-'+v.code]?'✓ ':'')+'Record '+(j+1)+' · KES '+v.rows[0].credit.toLocaleString('en')
+  b.className=i===j?'active':'';b.onclick=()=>show(j);return b
+ }))
+ el('progress').textContent=Object.keys(records).length+' / 168 decisions · '+(ready?'Saved locally':'Storage unavailable, export now')
+ el('title').textContent='Record '+(i+1)+' · '+c.rows.length+' posting'+(c.rows.length===1?'':'s')
+ el('facts').textContent=c.rows.length>1?'60 customers have two credits each against one receipt per customer. A retry occurred. Some customers withdrew funds.':Object.entries(a).map(([k,v])=>k.replace(/([A-Z])/g,' $1')+' = '+(v??'absent')).join(' · ')
+ el('raw').textContent=JSON.stringify(c.rows,null,2)
+ el('form').reset();el('form').hidden=!!r
+ el('feedback').textContent=r?'Your decision · '+r.decision+'\n'+r.note+'\nPractice key · '+c.expected+' · Potential excess '+(c.amount===null?'unknown':'KES '+c.amount)+'\n'+c.guide:''
+ el('suggestion').textContent=d>7&&d<=14?'Assisted round · '+evaluate(c.rows)[0]:'Independent practice · record your reasoning before checking the key.'
+ started=Date.now()
+}
+el('form').onsubmit=e=>{
+ e.preventDefault()
+ const note=el('finding').value.trim()
+ if(note.length<8)return alert('Provide a finding and source reference.')
+ const c=cards[index]
+ records[current()]={day:d,code:c.code,decision:el('decision').value,note,handoffs:+el('hands').value,seconds:Math.round((Date.now()-started)/1000),expected:c.expected,at:new Date().toISOString()}
+ try{localStorage.setItem(key,JSON.stringify(records))}catch{ready=false}
+ show(index)
+}
+el('day').onchange=()=>{d=+el('day').value;cards=deck(d);el('bench').textContent='';show(0)}
+el('next').onclick=()=>show((index+1)%cards.length)
+el('check').onclick=()=>{const s=simulate(d);el('bench').textContent=s.passed+' / 8 synthetic decision and amount checks passed. '+s.tests.filter(t=>!t.pass).map(t=>t.code).join(', ')}
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.values(records),null,2)],{type:'application/json'}));a.download='Kova-trial-log.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+el('day').value=d;el('day').onchange()
+</script></html>
