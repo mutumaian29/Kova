@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Kova · Connected review lab</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1729;color:#edf5ff;font:16px/1.5 system-ui;margin:0}main{max-width:1100px;margin:auto;padding:22px}header,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #344863;padding-bottom:12px}header b{font-size:25px;letter-spacing:-1px}b,small{color:#53dec7}p,td{color:#c0cfe4}h1{font-size:clamp(24px,4vw,38px);line-height:1.16;margin:20px 0 10px}h2{font-size:19px;margin:0 0 8px}article,section{background:#18253b;border:1px solid #354962;border-radius:14px;padding:18px;margin:16px 0}nav{margin-top:20px}button,input,select{font:inherit;border:1px solid #465c77;background:#243650;color:inherit;padding:9px 12px;border-radius:8px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,button:focus-visible{border-color:#53dec7}button[aria-pressed=true],.go{background:#58d8c4;color:#0b1b2a}button:disabled{opacity:.5;cursor:default}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}.stats div{border:1px solid #354962;background:#1d3049;padding:14px;border-radius:12px}.stats strong{display:block;font-size:22px}.call{border-left:4px solid #f5bc65;padding:12px 16px;background:#312d2b;color:#ffe3ad;border-radius:6px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #364a61;font-size:14px;white-space:nowrap}th{color:#95b9dc}form{padding:16px 0;border-bottom:1px solid #354962}form strong{display:block;margin-bottom:10px}input[name=note]{flex:1;min-width:160px}progress{accent-color:#50dac1;width:100%}footer{color:#aebed6;font-size:14px}summary{cursor:pointer}output{display:block;overflow-wrap:anywhere;margin-top:7px}a{color:#53dec7} @media(max-width:550px){main{padding:12px}article,section{padding:13px}input,form button,select{width:100%}}
+</style></head><body><main>
+<header><b>Kova</b><small>PHASE 2.5 · OFFLINE EXERCISE</small></header>
+<nav aria-label="Scenario"><button id="activity">Connected activity</button><button id="limits">Temporary limit</button></nav>
+<div id="facts"></div>
+<section><h2>Required verification</h2><p>Use simulated findings only. Record an unresolved question as blocked. A completed check needs a proof reference and at least eight characters of explanation.</p>
+<div id="tasks"></div><p id="status" aria-live="polite"></p><progress id="bar"></progress>
+<div class="row"><button class="go" id="close">Complete context review</button><button id="save">Export log</button></div></section>
+<footer>This standalone training exercise keeps entries in memory. Export before refreshing. Completing a review here does not close a Kova case, change a financial decision or move funds. Synthetic records only. <span id="qa"></span></footer>
+</main><script>
+
+// Public synthetic exercise. Inputs are immutable posting records in integer minor units.
+function analyse(rows, minutes=15, minimum=3) {
+  if (!Number.isSafeInteger(minutes) || minutes<1 || minutes>1440 ||
+      !Number.isSafeInteger(minimum) || minimum<2) throw Error('Invalid window')
+  const ids=new Set(), staff=new Map(), reports=[]
+  const valid=s=>typeof s==='string' && !/^(?:unknown|missing|n\/a|null|none|—|-)$/i.test(s.trim()) && !!s.trim()
+  const identity=s=>valid(s)?s.trim().toUpperCase():''
+  const sum=items=>items.reduce((total,x)=>{
+    const next=total+x.amount
+    if(!Number.isSafeInteger(next))throw Error('Amount outside safe range')
+    return next
+  },0)
+  for (const r of rows) {
+    if (!valid(r.id)||ids.has(r.id)) throw Error('Missing or duplicate posting ID')
+    ids.add(r.id)
+    if (!Number.isSafeInteger(r.amount)||r.amount<=0||!valid(r.cc)) throw Error('Invalid money')
+    const actor=identity(r.actor),cc=identity(r.cc)
+    const at=Date.parse(r.at)
+    if (!Number.isFinite(at)||!/(Z|[+-]\d\d:\d\d)$/.test(r.at)||r.at.endsWith('-00:00')) throw Error('Timestamp must include a known offset')
+    if (!actor) continue
+    const key=JSON.stringify([actor,cc])
+    if(!staff.has(key))staff.set(key,[])
+    staff.get(key).push({...r,actor,cc,time:at})
+  }
+  for (const list of staff.values()) {
+    list.sort((a,b)=>a.time-b.time||a.id.localeCompare(b.id))
+    // Find qualifying windows, then merge ONLY overlapping windows.
+    const spans=[]
+    for(let end=0,start=0;end<list.length;end++){
+      while(list[end].time-list[start].time>minutes*60000)start++
+      if(end-start+1<minimum)continue
+      const prev=spans.at(-1)
+      if(prev&&start<=prev.end)prev.end=end
+      else spans.push({start,end})
+    }
+    for (const {start,end} of spans) {
+      const items=list.slice(start,end+1),first=items[0],last=items.at(-1)
+      const counts=new Map(),customers=new Map(),shifts=new Map()
+      for (const x of items) {
+        counts.set(x.amount,(counts.get(x.amount)||0)+1)
+        if(valid(x.customer))customers.set(x.customer,(customers.get(x.customer)||0)+1)
+        if(valid(x.shift)){
+          if(!shifts.has(x.shift))shifts.set(x.shift,new Set())
+          shifts.get(x.shift).add(x.duty)
+        }
+      }
+      const conflicts=[...shifts].filter(([,s])=>s.has('leave')&&s.has('shift')).map(([k])=>k)
+      const checks=['Compare each posting with its original authorisation and supporting record.','Review the account sign-ins, device and shift permissions for this sequence.']
+      const repeated=[...counts].filter(([,n])=>n>1)
+      const shared=[...customers].filter(([,n])=>n>1)
+      if(repeated.length)checks.push('Verify a separate obligation for every repeated amount.')
+      if(shared.length)checks.push('Reconcile the repeated customer’s credits and trace payouts separately.')
+      if(conflicts.length)checks.push('Resolve the conflicting shift records against the roster and any approved cover.')
+      if(items.some(r=>!valid(r.duty)))checks.push('Obtain missing duty or shift information. Do not assume leave.')
+      if(items.some(r=>r.rapid))checks.push('Verify payout timing, attribution and remaining wallet funds.')
+      reports.push({actor:first.actor,cc:first.cc,items,minutes,minimum,
+        span:(last.time-first.time)/60000,customerCount:customers.size,
+        gross:sum(items),repeated,shared,conflicts,checks,
+        version:JSON.stringify([minutes,minimum,items,checks])})
+    }
+  }
+  return reports
+}
+function accessReview(r) {
+  const known=x=>typeof x==='string'&&!!x.trim()&&!/^(unknown|missing|none|n\/a|—)$/i.test(x.trim())
+  const identity=x=>known(x)?x.trim().toUpperCase():''
+  const checks=[]
+  if(!known(r.actor))checks.push('Verify the posting identity.')
+  if(!known(r.raisedBy))checks.push('Identify who raised the limit using the change log.')
+  if(!known(r.approvedBy))checks.push('Obtain the authoriser identity and verify approval.')
+  if(!known(r.ticket))checks.push('Locate the change ticket and approval timestamps.')
+  if(identity(r.approvedBy)&&[identity(r.actor),identity(r.raisedBy)].includes(identity(r.approvedBy)))
+    checks.push('Check approval independence. The authoriser matches the operator or limit changer.')
+  checks.push('Verify the effective limit, authority and restoration time for this posting.')
+  return {checks,version:JSON.stringify([r,checks])}
+}
+function completed(review,log){
+  return review.checks.every((_,i)=>{
+    const entry=log[i]
+    return entry?.version===review.version&&typeof entry.proof==='string'&&!!entry.proof.trim()&&
+      typeof entry.note==='string'&&entry.note.trim().length>=8&&entry.state==='Completed'
+  })
+}
+function closeReview(review,log){
+  if(!completed(review,log))throw Error('All required checks need a finding and evidence reference.')
+  return {version:review.version,at:new Date().toISOString(),outcome:'Context reviewed'}
+}
+const rows=[
+ {id:'X0',actor:'D',customer:'C2',amount:950000,cc:'KES',at:'2026-12-18T01:30:00Z',shift:'17 Dec • Night',duty:'leave',type:'Adjustment',status:'Unsupported',rapid:true,ref:'V0'},
+ {id:'X1',actor:'D',customer:'C3',amount:950000,cc:'KES',at:'2026-12-18T01:31:00Z',shift:'17 Dec • Night',duty:'shift',type:'Adjustment',status:'Authority exception',ref:'V1'},
+ {id:'X2',actor:'D',customer:'C4',amount:950000,cc:'KES',at:'2026-12-18T01:32:00Z',shift:'17 Dec • Night',duty:'shift',type:'Adjustment',status:'Supported',ref:'V2'},
+ {id:'W84',actor:'D',customer:'C2',amount:2500000,cc:'KES',at:'2026-12-18T01:43:00Z',type:'Push',status:'Unsupported',rapid:true,ref:'T84'}
+]
+const change={id:'A105',actor:'M15',raisedBy:null,approvedBy:null,ticket:null,before:2000000,during:5000000,after:2000000,amount:3500000,cc:'KES'}
+function runTests(){
+ let passed=0
+ const ok=(test,name)=>{if(!test)throw Error(name);passed++}
+ const rejects=fn=>{try{fn();return false}catch{return true}}
+ const group=analyse(rows)[0]
+ ok(group.gross===5350000,'Gross posted')
+ ok(group.items.map(x=>x.id).join(',')==='X0,X1,X2,W84','All postings in order')
+ ok(group.span===13&&group.customerCount===3,'Window and customers')
+ ok(group.repeated.some(([amount,n])=>amount===950000&&n===3),'Repeated amount')
+ ok(group.shared.some(([key,n])=>key==='C2'&&n===2),'Repeated customer')
+ ok(group.conflicts.length===1&&!rows[3].duty,'Conflicting and absent records kept separate')
+ ok(group.items[2].status==='Supported'&&rows[2].status==='Supported','Support preserved')
+ ok(analyse([...rows].reverse())[0].version===group.version,'Stable under reordering')
+ ok(analyse(rows.map(r=>({...r,actor:'Unknown'}))).length===0,'No unknown identity cluster')
+ ok(analyse(rows.map((r,i)=>i===3?{...r,cc:'USD'}:r))[0].gross===2850000,'Currencies separate')
+ ok(analyse(rows.map((r,i)=>i===3?{...r,actor:'  d '}:r))[0].gross===5350000,'Normalise case')
+ ok(rejects(()=>analyse([...rows,rows[0]])),'Reject duplicate posting')
+ ok(rejects(()=>analyse([{...rows[0],at:'2026-12-18T01:30:00'}])),'Reject local time')
+ const timed=mins=>mins.map((m,i)=>({...rows[0],id:'T'+i,at:new Date(Date.UTC(2026,11,18,23,55+m)).toISOString()}))
+ ok(analyse(timed([0,5,15])).length===1,'Inclusive midnight boundary')
+ ok(analyse(timed([0,5,16])).length===0,'Outside boundary')
+ ok(analyse(timed([0,5,10,20,25]))[0].items.length===5,'Merged overlap')
+ ok(analyse(timed([0,5,10,60,65,70])).length===2,'Separate windows')
+ ok(accessReview(change).checks.length===4,'Missing change records')
+ ok(accessReview({...change,raisedBy:'T1',approvedBy:' m15 ',ticket:'T'}).checks.some(x=>x.includes('independence')),'Non-independent approval')
+ const log=group.checks.map(()=>({state:'Completed',proof:'SAMPLE',note:'Practice only',version:group.version}))
+ ok(closeReview(group,log).outcome==='Context reviewed','Complete review')
+ ok(rejects(()=>closeReview(group,log.slice(1))),'Missing check blocks close')
+ ok(!completed(group,[{...log[0],proof:' '},...log.slice(1)]),'Blank proof')
+ ok(!completed(group,[{...log[0],state:'Skipped'},...log.slice(1)]),'No skip')
+ ok(!completed(analyse(rows.slice(0,3))[0],log),'Different sequence invalidates completion')
+ return passed
+}
+const el=id=>document.getElementById(id)
+const fmt=x=>'KES '+(x/100).toLocaleString('en-KE')
+const clock=x=>new Date(x).toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'})
+const incident=analyse(rows)[0]
+const cards=items=>'<div class="stats">'+items.map(([s,v])=>'<div><small>'+s+'</small><strong>'+v+'</strong></div>').join('')+'</div>'
+const screen={
+ activity:{review:incident,log:[],html:
+ '<h1>Account '+incident.actor+' · '+incident.items.length+' credits in '+incident.span+' minutes</h1>'+
+ '<p>Three adjustments and a manual push were recorded under one account. Confirm who used the account before attributing actions to a person.</p>'+
+ cards([['Gross credits',fmt(incident.gross)],['Customers',incident.customerCount],['Repeated amount',fmt(incident.repeated[0][0])+' × '+incident.repeated[0][1]],['Repeat customer',incident.shared[0][0]+' × '+incident.shared[0][1]]])+
+ '<div class="call"><strong>Conflicting duty records</strong><br>X0 shows leave. X1 and X2 show duty on the same shift. W84 lacks a duty record. Verify actual cover and sign-ins.</div>'+
+ '<article><h2>18 December 2026 · Nairobi time</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Posting</th><th>Customer</th><th>Reference</th><th>Credit</th><th>Duty</th><th>Initial review</th></tr></thead><tbody>'+
+ incident.items.map(x=>'<tr><td>'+clock(x.at)+'</td><td>'+x.id+' · '+x.type+'</td><td>'+x.customer+'</td><td>'+x.ref+'</td><td>'+fmt(x.amount)+'</td><td>'+(x.duty||'Unknown')+'</td><td>'+x.status+'</td></tr>').join('')+
+ '</tbody></table></div><p>X0 and W84 both concern C2. Their sources denied support. X1 still needs financial evidence. X2 remains supported.</p><p>Known potential exposure across X0 and W84 is KES 34,500. Another KES 9,500 in X1 is unverified. Gross credits include X2. Actual loss remains unknown.</p><p>X0 has a linked KES 8,000 payout at 04:34. W84 has an outflow signal without a supplied payout amount or timestamp. Check both against the ledger.</p><details><summary>Why these records appear together</summary><p>This exercise groups at least three postings under the same staff ID and currency in a rolling 15-minute window. Overlapping windows merge. This threshold is illustrative. High activity alone cannot establish misconduct.</p></details></article>'},
+ limits:{review:accessReview(change),log:[],html:'<h1>A105 · Temporary authority increase</h1><p>Account M15 posted a funded KES 35,000 credit for CUS-A105. LakePay receipt P-A105 matches. The normal limit was temporarily raised.</p>'+
+ cards([['08:30 · Before',fmt(change.before)],['09:00 · At posting',fmt(change.during)],['09:30 · Restored',fmt(change.after)],['Potential exposure',fmt(0)]])+
+ '<div class="call">The limit changer, approver and ticket are absent from the sample. Verify authority separately from funding. Missing documents do not establish misconduct.</div>'}
+}
+let key='activity'
+const audit=[]
+function refresh(){
+ const s=screen[key], done=s.review.checks.filter((_,i)=>s.log[i]?.state==='Completed').length
+ el('bar').max=s.review.checks.length;el('bar').value=done
+ el('status').textContent=s.closed?'Context review completed · '+s.closed.at:done+' / '+s.review.checks.length+' completed · '+s.log.filter(x=>x?.state==='Blocked').length+' blocked'
+ el('close').disabled=!!s.closed||!completed(s.review,s.log)
+}
+function draw(){
+ const s=screen[key]
+ for(const id of Object.keys(screen))el(id).setAttribute('aria-pressed',String(id===key))
+ el('facts').innerHTML=s.html
+ el('tasks').replaceChildren()
+ s.review.checks.forEach((question,i)=>{
+  const f=document.createElement('form')
+  f.innerHTML='<strong></strong><div class="row"><select name="state" aria-label="Result"><option>Blocked</option><option>Completed</option></select><input name="proof" aria-label="Evidence reference" placeholder="Evidence reference"><input name="note" aria-label="Finding" required minlength="8" placeholder="Finding or outstanding question"><button>Record</button></div><output></output>'
+  f.querySelector('strong').textContent=(i+1)+'. '+question
+  const {note,proof,state}=f.elements
+  const output=f.querySelector('output')
+  const show=()=>{const e=s.log[i];output.textContent=e?e.state+' · '+e.proof+' · '+e.note:'Pending'}
+  if(s.log[i]){state.value=s.log[i].state;proof.value=s.log[i].proof;note.value=s.log[i].note}
+  if(s.closed)for(const item of f.elements)item.disabled=true
+  f.onsubmit=e=>{
+   e.preventDefault()
+   if(s.closed)return
+   if(note.value.trim().length<8||state.value==='Completed'&&!proof.value.trim()){output.textContent='Provide a finding and a reference for completed checks.';return}
+   const entry={question,version:s.review.version,state:state.value,proof:proof.value.trim(),note:note.value.trim(),at:new Date().toISOString()}
+   s.log[i]=entry;audit.push({scenario:key,...entry});show();refresh()
+  }
+  show();el('tasks').append(f)
+ })
+ refresh()
+}
+for(const id of Object.keys(screen))el(id).onclick=()=>{key=id;draw()}
+el('close').onclick=()=>{const s=screen[key];s.closed=closeReview(s.review,s.log);audit.push({scenario:key,...s.closed});draw()}
+el('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,rows,change,audit},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Kova-context-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+el('qa').textContent=runTests()+' logic checks passed.'
+draw()
+</script></body></html>
