@@ -226,7 +226,7 @@ An authorised associate may process verified manual deposit pushes and eligible 
 
 ## Database setup | Phases 4.5 to 4.7
 
-[Notebook 02](../notebooks/02_database_setup.ipynb) creates 25 operational tables, four monitoring tables and a separate answer key. The small example follows one payment. The earlier sections describe the wider design. The notebook implements only the parts needed to start testing.
+[The original database example](https://github.com/mutumaian29/Kova/blob/fb32526c74c711fc5d0ad3542023897169d0b471/notebooks/02_database_setup.ipynb) creates 25 operational tables, four monitoring tables and a separate answer key. The small example follows one payment. The earlier sections describe the wider design. The notebook implements only the parts needed to start testing.
 
 ### 4.5 | Evidence and activity
 

@@ -1,4 +1,4 @@
-# Using Kova
+# Kova offline prototype | V4.16
 
 [Back to the project](../README.md) · [Download the offline app](https://github.com/mutumaian29/Kova/raw/refs/heads/main/web/Kova.zip) · [Notebook guide](notebooks.md)
 
@@ -168,7 +168,7 @@ Use one header row, plain values and stable IDs stored as text. Use local timest
 | Automatic workbook import | XLSX or ZIP containing Excel | 120,000 data rows. Each file up to 10 MB. Expanded workbook XML up to 60 MB. |
 | Automatic streaming | CSV or ZIP containing CSV | 1,000,000 data rows and 250 MB combined. Browser memory can limit large jobs. |
 
-ZIPs must be unencrypted and contain supported files. Nested archives are unsupported. The database ZIP from notebook 03 belongs in Colab.
+ZIPs must be unencrypted and contain supported files. Nested archives are unsupported. The database ZIP from notebook 02 belongs in Colab.
 
 ## Work an uploaded investigation
 

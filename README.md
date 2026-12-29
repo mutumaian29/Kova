@@ -1,73 +1,60 @@
-# Kova
+# Kova | Payment reconciliation and internal fraud review
 
-### [Try the 21-day simulation desk](practice/)
+[Try the live demo](https://kova-evaluation.artfulcup32768.chatgpt.site/) · [Run a small example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb) · [Explore the SQL and Python](docs/notebooks.md)
 
-[Download the offline practice app](https://github.com/mutumaian29/Kova/raw/refs/heads/main/practice/index.html) and open it locally. Review five synthetic incident types alongside three ordinary controls each day. Record decisions, compare the practice key and export your own log. Run `node practice/run.cjs` to check all 21 days. This public MVP exercise uses simplified examples and excludes private investigation rules. No real data or live account actions.
+**A customer deposits KES 120,000. The provider confirms one payment. Why did the wallet receive KES 240,000?**
 
-### Reconciliation workspace
+I’m [Ian Mutuma](https://github.com/mutumaian29), a payments operations specialist in Nairobi. I built Kova to investigate what happens when a deposit times out and someone has to credit the wallet manually. A correct manual credit can still be followed by a duplicate if the original callback arrives late.
 
-**A payment provider confirms one deposit. The customer’s wallet gets credited twice. How would you catch it?**
+Kova brings provider records, wallet postings, staff actions and approvals into one investigation. I use it to answer three questions.
 
-I’m [Ian Mutuma](https://github.com/mutumaian29), a payments operations specialist in Nairobi. I built Kova to explore a question that comes up in payments reconciliation. A deposit report can balance while individual wallet credits still need explaining.
+| Question | Evidence I check |
+| --- | --- |
+| Did the money arrive? | Match the provider reference, customer, amount and settlement status. |
+| Was the credit authorised? | Compare the operator, approver and timestamps. Check permissions and shift cover where records exist. |
+| What needs escalating? | Trace repeat activity, separate missing proof from failed funding and document what remains unknown. |
 
-Kova compares provider records, wallet entries and staff approvals. It shows investigators which credits to review, why they were flagged and where to look for evidence.
+## Try a case in the browser
 
-**[Download Kova V4.16](https://github.com/mutumaian29/Kova/raw/refs/heads/main/web/Kova.zip)** · [Read the user guide](docs/user-guide.md) · [Try the first example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb)
+Open the [public evaluation desk](https://kova-evaluation.artfulcup32768.chatgpt.site/) and search for **AR05** in Investigations. The customer requested KES 10,000 and the provider recorded KES 8,000. Compare the system default with the operator submission, then look for similar postings under Intelligence. What would you ask the payments team to verify before attributing responsibility?
 
-![Kova investigation queue with priority, amount, employee, owner and review deadline for each flagged credit](docs/images/case-queue.png)
+The demo uses fictional data and simulated permissions. You can review cases without an account. Progress stays in the browser tab. Use synthetic files only and export your findings before closing it.
 
-[View the queue in light mode](docs/images/case-queue-light.png)
- 
-[Download the A03 practice files](docs/Kova_A03_Practice.zip) · [Test investigation controls](docs/user-guide.md#test-investigation-controls)
+## Follow the duplicate in SQL
 
-## Try your first investigation
+The opening example is transaction **T09912** in a separate synthetic dataset. [Notebook 03](notebooks/03_reconciliation.ipynb) traces the manual credit and subsequent callback. The wallet received two entries for one funded deposit.
 
-1. Extract the downloaded ZIP and open **Kova.html** in Chrome or Edge. The demo runs offline without an account.
-2. Choose **Open demo**. Case `T12719` opens in the investigation workspace. Use the search box to find it again.
-3. The associate credited **KES 10,000** within their approval limit. The provider records show no successful payment. What would you check before closing the case?
+| Time in the simulated log | Event | Wallet change |
+| --- | --- | ---: |
+| 21:01:17 | Provider confirms payment | — |
+| 21:06:15 | Operator posts a manual credit | +KES 120,000 |
+| 21:11:15 | Delayed callback triggers another credit | +KES 120,000 |
 
-<details>
-<summary>How I would investigate it</summary>
+The manual credit had supporting evidence. I would investigate why the callback could credit the same deposit again, then check for a reversal and trace the available balance before recording any loss.
 
-I’d first confirm that the provider report covers the right date and payment channel. Then I’d trace the reference against the provider statement, wallet entry and support ticket. If the credit still has no supporting evidence, I’d document the discrepancy and escalate it.
+[Notebook 07](notebooks/07_investigation_dashboard.ipynb) then examines **2,009 manual credits** drawn from **50,000 fictional payment requests** over 90 days. Two checks produced the following queue.
 
-The associate’s limit tells me who can approve the amount. It doesn’t tell me whether the money arrived.
-
-[See the case panel](docs/images/first-case.png)
-
-</details>
-
-## Review the shift
-
-Open the sidebar menu to show the navigation labels. Use **Team workload** to hand over a case or **Executive overview** to compare the value under review with documented losses. **Live monitoring** replays synthetic credits. Live database monitoring is planned. The app never connects to a database or changes balances.
-
-## What the demo found
-
-I simulated **50,000 payment requests over 90 days** for a fictional platform called PesaFlow. Of 2,009 manual credits, 111 needed review under two checks.
-
-| What needed checking | Credits | Value under review |
+| Reason for review | Manual credits | Value under review |
 | --- | ---: | ---: |
-| Standalone credits without matching provider evidence | 104 | KES 1,129,300 |
-| Manual pushes above KES 100,000 without a matching approval record | 7 | KES 840,000 |
+| Missing supporting payment evidence | 104 | KES 1,129,300 |
+| Missing qualifying prior approval above KES 100,000 | 7 | KES 840,000 |
 | **Total** | **111** | **KES 1,969,300** |
 
-These figures measure the value of flagged credits. Confirming a loss or employee misconduct requires further investigation. [Reproduce the results in notebook 17](notebooks/17_dashboard.ipynb).
+These figures count flagged credit value. They do not establish financial loss, employee misconduct or real-world detection accuracy. The two checks focus on manual entries. The reconciliation example also looks at automatic postings.
 
-## Explore the project
+## What I tested in the hosted trial
 
-| I want to… | Where to start |
+The [2.19 testing notes](docs/validation.md) explain how a clean batch exposed a reporting bug and how a self-approval case revealed a missing timeline event. I used two synthetic imports to check the fixes. The hosted trial and the notebooks use different fixtures and rules.
+
+## Project guide
+
+| Resource | What it contains |
 | --- | --- |
-| Test a file without sharing payment records | [Try the built-in sample and export an investigation report](docs/user-guide.md#review-a-sample-file) |
-| Read the early design notes in plain language | [Kova study guide, phases 1 to 4.4](docs/Kova_Study_Guide.pdf) |
-| Understand the controls | [Trace a KES 25,000 reconciliation gap](notebooks/01_proof_of_concept.ipynb) |
-| Follow the Python and SQL | [Browse the 17 notebooks by task](docs/notebooks.md) |
-| See how the rules were designed | [Read the research notes and 42 candidate checks](docs/project_documentation.md) |
-| Inspect the browser app | [View the HTML and JavaScript](web/index.html) |
+| [Seven notebooks](docs/notebooks.md) | Python, DuckDB SQL, reconciliation queries, control tests, simulations and an interactive investigation queue |
+| [Practice desk](practice/) | A separate 21-day analyst exercise with a Node.js regression runner |
+| [Control design notes](docs/project_documentation.md) | Early assumptions and proposed checks, including ideas still under evaluation |
+| [Earlier offline prototype](web/index.html) · [User guide](docs/user-guide.md) | Archived HTML and JavaScript implementation with a [downloadable ZIP](web/Kova.zip) |
 
-## How it works
+This repository contains the analysis, practice desk and earlier offline code. The hosted evaluation app is maintained separately. Kova has no live payment connection and cannot change customer balances.
 
-I use Python, SQL and DuckDB in Google Colab to generate the data and test the rules. The browser app includes a snapshot of those results. Its separate upload workspace runs configurable checks locally on CSV, Excel and ZIP files.
-
-This is a portfolio prototype with simulated roles. Use synthetic or authorised anonymised data only. Export your work before refreshing the browser.
-
-[MIT licence](LICENSE) · [Report an issue or suggest a test case](https://github.com/mutumaian29/Kova/issues)
+[MIT licence](LICENSE) · [Suggest a test case](https://github.com/mutumaian29/Kova/issues)

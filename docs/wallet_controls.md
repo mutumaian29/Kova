@@ -83,4 +83,4 @@ Use wallet_ledger for posted movements, journal_lines for balanced accounting, w
 
 Before a manual deposit push or standalone deposit credit, PesaFlow must independently confirm receipt, amount, intended wallet and unused payment reference. A customer slip or management approval cannot substitute for provider confirmation at any amount. A failed, missing, pending or conflicting response blocks posting until independently resolved. Preserve the original response and record any new evidence. Apply the existing approval bands only after verification. Bonuses and other separate entitlements retain their own evidence requirements.
 
-[Notebook 07](../notebooks/07_context_review.ipynb) replays this policy against synthetic records. It simulates receipt discrepancies using structured fields and does not authenticate images or enforce controls in a live payment system.
+[Notebook 04](../notebooks/04_employee_controls.ipynb) replays this policy against synthetic records. It simulates receipt discrepancies using structured fields and does not authenticate images or enforce controls in a live payment system.
