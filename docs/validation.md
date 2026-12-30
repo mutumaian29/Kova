@@ -1,4 +1,4 @@
-# Kova 2.20 | Synthetic validation
+# Kova 2.21 | Synthetic validation
 
 [Project overview](../README.md) · [Public evaluation](https://kova-evaluation.artfulcup32768.chatgpt.site/)
 
@@ -21,6 +21,18 @@ Open **Reports** and select Fraud & Risk, Finance & Reconciliation or Payments O
 - **Fraud & Risk** separates funding exposure from controls. For Q40053, Lead2 rejected the credit two minutes before OP1 posted it. The funds matched. The approval still requires escalation.
 - **Finance & Reconciliation** reports available amounts and coverage. An unknown loss stays unverified. A partial fee total cannot certify a full settlement.
 - **Payments Operations** shows manual processing, approval coverage, pending deadlines and observed response times. The trial clock starts at import.
+
+### Reporting downloads in 2.21
+
+I added three formats for different review tasks. In **Reports**, select a team view, import, date range and export mode. The PDF and workbook charts reflect the exported selection. Select one currency for PDF, Excel or CSV when the workspace has more than one. The metric drill-down only changes the on-screen list.
+
+| Format | What to check |
+| --- | --- |
+| PDF | A one-page A4 summary includes status counts, a chart for the selected team, metrics and coverage. |
+| Excel | Summary includes two native charts. Cases and Postings have separate filters. For Batch 03 expect 163 cases and 164 postings. |
+| CSV | One row per case, with amounts in major currency units. A blank amount means unknown. Use Excel or JSON for individual postings. |
+
+Automated checks generated 12 sets of PDF, Excel and CSV files across three views and four replay conditions. I compared the CSV and workbook credit totals, parsed the PDFs and checked both workbook charts. Batch 05 totalled KES 5,812,381.90 in both import sequences. The report files are created locally in the browser.
 
 ### Export checks
 
