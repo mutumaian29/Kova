@@ -1,6 +1,32 @@
-# Kova 2.19 | Synthetic validation
+# Kova 2.20 | Synthetic validation
 
 [Project overview](../README.md) · [Public evaluation](https://kova-evaluation.artfulcup32768.chatgpt.site/)
+
+## What changes when the workspace has history?
+
+I tested the same 1,000 synthetic credits in two settings. A fresh workspace produced no alerts. Importing Batch 05 after Batches 03 and 04 produced 40 staff-history alerts on the new credits. All 40 had zero estimated funding exposure. The rule compares a posting with at least five comparable earlier postings and flags values at least three times the median. Prior samples and staff duties need review before drawing conclusions.
+
+| Replay | Result |
+| --- | --- |
+| Batch 03, Excel copy of Batch 02 | 164 credits, 163 case records, 12 open, KES 11,845.25 estimated exposure and KES 6,750.00 awaiting verification |
+| Batch 04, added after 03 | 90 funded credits, five approval exceptions, KES 0 funding variance |
+| Batch 05, fresh and after 03–04 | 728 automatic and 272 manual credits. KES 5,812,381.90 gross less KES 19,556.67 in fees reconciled to KES 5,792,825.23 net |
+
+Batch 03 checks file compatibility. It repeats the same transactions as Batch 02. Batch 05 has a uniform two-minute decision-to-posting interval across all manual credits. These fixtures cannot establish real-world detection accuracy or typical processing times.
+
+## Reading the reports
+
+Open **Reports** and select Fraud & Risk, Finance & Reconciliation or Payments Operations. The views share evidence and are available to every trial reviewer. Select a metric to inspect the underlying cases. Date filters use the earliest posting in each case. Prior history remains available for investigation.
+
+- **Fraud & Risk** separates funding exposure from controls. For Q40053, Lead2 rejected the credit two minutes before OP1 posted it. The funds matched. The approval still requires escalation.
+- **Finance & Reconciliation** reports available amounts and coverage. An unknown loss stays unverified. A partial fee total cannot certify a full settlement.
+- **Payments Operations** shows manual processing, approval coverage, pending deadlines and observed response times. The trial clock starts at import.
+
+### Export checks
+
+Version 2 JSON contains `meta` and `cases`. Compare `meta.exportedCount` with the length of `cases`. The SHA-256 checksum covers the UTF-8 bytes of JavaScript `JSON.stringify(cases)` in exported order. It detects accidental changes and provides no proof of authorship. Amounts are in minor units by currency. A positive `approvalLagSeconds` means the decision preceded the posting. A zero interval cannot resolve order within the recorded precision. Reports also offers the legacy array format.
+
+## Earlier testing in 2.19
 
 I reviewed the baseline and two individual cases in the second batch on 29 December 2026. An automated replay then checked the updated engine with the same files, in order. The second column of results includes the first import.
 
