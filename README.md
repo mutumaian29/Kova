@@ -44,7 +44,7 @@ These figures count flagged credit value. They do not establish financial loss, 
 
 ## What I tested in the hosted trial
 
-The [2.19 testing notes](docs/validation.md) explain how a clean batch exposed a reporting bug and how a self-approval case revealed a missing timeline event. I used two synthetic imports to check the fixes. The hosted trial and the notebooks use different fixtures and rules.
+The [2.20 testing notes](docs/validation.md) cover five synthetic batches. One result surprised me. The same 1,000 credits produced zero alerts in a fresh workspace and 40 staff-history alerts after two earlier imports. All 40 had matching funding. In **Reports**, switch between Fraud & Risk, Finance & Reconciliation and Payments Operations to examine the evidence from each perspective. The hosted trial and notebooks use different fixtures and rules.
 
 ## Project guide
 
