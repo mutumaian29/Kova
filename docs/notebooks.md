@@ -1,6 +1,6 @@
 # Kova notebook guide
 
-[Project overview](../README.md) · [Hosted demo](https://kova-evaluation.artfulcup32768.chatgpt.site/)
+[Project overview](../README.md) · [Hosted demo](https://kova-trial.pages.dev/)
 
 **For a quick review**, open 01 and choose **Runtime → Run all**. It uses only Python and small fictional records. Change the reference in the final exercise to see how missing evidence changes the decision.
 
