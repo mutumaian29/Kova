@@ -1,6 +1,6 @@
 # Kova | Payment reconciliation and internal fraud review
 
-[Try the live demo](https://kova-evaluation.artfulcup32768.chatgpt.site/) · [Run a small example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb) · [Explore the SQL and Python](docs/notebooks.md)
+[Try the live demo](https://kova-trial.pages.dev/) · [Independent review guide](https://kova-trial.pages.dev/evaluate) · [Run a small example in Colab](https://colab.research.google.com/github/mutumaian29/Kova/blob/main/notebooks/01_proof_of_concept.ipynb) · [Explore the SQL and Python](docs/notebooks.md)
 
 **A customer deposits KES 120,000. The provider confirms one payment. Why did the wallet receive KES 240,000?**
 
@@ -16,9 +16,11 @@ Kova brings provider records, wallet postings, staff actions and approvals into 
 
 ## Try a case in the browser
 
-Open the [public evaluation desk](https://kova-evaluation.artfulcup32768.chatgpt.site/) and search for **AR05** in Investigations. The customer requested KES 10,000 and the provider recorded KES 8,000. Compare the system default with the operator submission, then look for similar postings under Intelligence. What would you ask the payments team to verify before attributing responsibility?
+Open the [public evaluation desk](https://kova-trial.pages.dev/) and search for **AR05** in Investigations. The customer requested KES 10,000 and the provider recorded KES 8,000. Compare the system default with the operator submission, then look for similar postings in Staff activity. What would you ask the payments team to verify before attributing responsibility?
 
 The demo uses fictional data and simulated permissions. You can review cases without an account. Progress stays in the browser tab. Use synthetic files only and export your findings before closing it.
+
+To try your own review, download the [synthetic retail ZIP](https://kova-trial.pages.dev/retail.zip), select **My imports** and import the ZIP. Compare the preview with **Overview**, then download a PDF, Excel or CSV report from **Reports**.
 
 ## Follow the duplicate in SQL
 
@@ -44,7 +46,7 @@ These figures count flagged credit value. They do not establish financial loss, 
 
 ## What I tested in the hosted trial
 
-The [2.20 testing notes](docs/validation.md) cover five synthetic batches. One result surprised me. The same 1,000 credits produced zero alerts in a fresh workspace and 40 staff-history alerts after two earlier imports. All 40 had matching funding. In **Reports**, switch between Fraud & Risk, Finance & Reconciliation and Payments Operations to examine the evidence from each perspective. The hosted trial and notebooks use different fixtures and rules.
+The [2.21 testing notes](docs/validation.md) cover five synthetic batches. One result surprised me. The same 1,000 credits produced zero alerts in a fresh workspace and 40 staff-history alerts after two earlier imports. All 40 had matching funding. In **Reports**, switch between Fraud & Risk, Finance & Reconciliation and Payments Operations to examine the evidence from each perspective. The hosted trial and notebooks use different fixtures and rules.
 
 ## Project guide
 
