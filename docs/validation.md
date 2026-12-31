@@ -1,6 +1,23 @@
 # Kova 2.21 | Synthetic validation
 
-[Project overview](../README.md) · [Public evaluation](https://kova-evaluation.artfulcup32768.chatgpt.site/)
+[Project overview](../README.md) · [Public evaluation](https://kova-trial.pages.dev/)
+
+## Reproduce the public trial
+
+The Cloudflare trial runs Kova 2.21. The [independent review guide](https://kova-trial.pages.dev/evaluate) uses 62 fictional postings from dataset 2.17. Record your decisions from the [case data](https://kova-trial.pages.dev/cases.json) before opening [Kova’s results](https://kova-trial.pages.dev/results.json). The results show what the engine decided. An independent reviewer still needs to assess whether those decisions were justified.
+
+For a separate import test, open **My imports** in a fresh tab and load the [retail sample](https://kova-trial.pages.dev/retail.zip). The deployed app produced the following results on 31 December 2026.
+
+| Check | Observed result |
+| --- | --- |
+| Preview and saved Overview | 120 credits, 9 investigations |
+| Flagged credits | 10, including two grouped into one investigation |
+| Estimated amount at risk | KES 12,500.25 |
+| Credits awaiting funding verification | KES 86,682.11 across 2 cases |
+| Full audit | 119 case records, including 9 flagged |
+| Browser downloads | PDF, Excel and CSV completed |
+
+Amounts awaiting verification represent the full value of credits with unknown exposure. Keep them separate from estimated risk and confirmed loss.
 
 ## What changes when the workspace has history?
 
